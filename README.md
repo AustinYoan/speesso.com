@@ -8,7 +8,7 @@ SPEESSO（Speed + Espresso）— 智慧咖啡取餐櫃品牌官網。
 | 檔案 | 說明 |
 |---|---|
 | `index.html` | 品牌首頁（即將上線 / 品牌概念 / 搶先體驗 / FAQ） |
-| `order.html` | 線上點餐頁（含 LINE LIFF 與綠界金流接口，後端未接時自動用假資料展示） |
+| `order.html` | 已停用：轉址到首頁（noindex）。原線上點餐頁可用 `git show 62be67e:order.html` 取回 |
 | `assets/style.css` | 共用設計系統（色彩 tokens、字體、按鈕、導覽列、頁尾） |
 | `404.html` | 找不到頁面 |
 | `CNAME` | GitHub Pages 自訂網域設定（`speesso.com`） |
@@ -54,7 +54,7 @@ DNS 生效後（幾分鐘到 24 小時），`https://speesso.com` 就會指向�
 
 ## 點餐頁上線前要做的事
 
-`order.html` 前端已完成，正式收單前需要：
+（2026-12-14 起停用。原點餐頁前端已完成，日後重新上線前需要：）
 
 1. 把 `CONFIG.liffId` 換成你在 LINE Developers 申請的 LIFF ID
 2. 架設後端並實作兩支 API：
