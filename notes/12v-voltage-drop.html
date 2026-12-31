@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>12 V 電壓降怎麼算？AWG 18 來回線長試算｜SPEESSO</title>
+<meta name="description" content="12 V、12 W 的設備以 1 A 固定電流估算，單程 15 公尺用 AWG 18 銅線，正負兩條合計 30 公尺，線上掉 0.63 V。附壓降步驟、換粗線與改 24 V 的比較。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;900&family=Noto+Sans+TC:wght@400;700&family=DM+Serif+Display&family=IBM+Plex+Mono:wght@400;600&family=Teko:wght@300;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="canonical" href="https://speesso.com/notes/12v-voltage-drop.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://speesso.com/notes/12v-voltage-drop.html">
+<meta property="og:title" content="12 V 電壓降怎麼算？AWG 18 來回線長試算｜SPEESSO">
+<meta property="og:description" content="12 V、12 W 的設備以 1 A 固定電流估算，單程 15 公尺用 AWG 18 銅線，正負兩條合計 30 公尺，線上掉 0.63 V。附壓降步驟、換粗線與改 24 V 的比較。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://speesso.com/notes/12v-voltage-drop.html">
+<meta property="og:site_name" content="SPEESSO">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://speesso.com/assets/notes/12v-voltage-drop-01.jpg">
+<meta property="og:image:width" content="720">
+<meta property="og:image:height" content="900">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-31">
+<style>
+  /* 技術筆記：沿用 site.css 的色票、字型、faq、apply；這裡只補文章版面 */
+  .crumbs { max-width: 808px; font-family: var(--mono); font-size: 13px; color: var(--ink-3); padding-top: 4px; }
+  .crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 8px; }
+  .crumbs li + li::before { content: "›"; margin-right: 8px; }
+  .crumbs a { color: var(--ink-2); }
+  .crumbs.wide { max-width: 1200px; }   /* 目錄頁：和下方 1200px 的標題區同寬，左緣對齊 */
+  .note .srcs .dom { font-family: var(--mono); font-size: 13px; color: var(--ink-3); }
+  .note { max-width: 808px; padding-bottom: 16px; }
+  .note h1 { font-family: var(--serif); font-weight: 900; font-size: clamp(28px, 5vw, 40px); line-height: 1.35; margin: 10px 0 8px; }
+  .note .meta { margin: 0; font-family: var(--mono); font-size: 13px; color: var(--ink-3); }
+  .note .answer { margin: 22px 0 8px; padding: 14px 18px; font-size: 18px; background: var(--sheet); border-left: 4px solid var(--gold); border-radius: 0 12px 12px 0; }
+  .note h2 { font-family: var(--serif); font-size: 23px; line-height: 1.45; margin: 44px 0 12px; }
+  .note p { margin: 0 0 14px; overflow-wrap: anywhere; }
+  .note ul { margin: 0 0 14px; padding-left: 1.3em; }
+  .note ul li + li { margin-top: 6px; }
+  .note ol.steps { counter-reset: s; list-style: none; margin: 8px 0 16px; padding: 14px 18px; border: 1.5px dashed var(--line); border-radius: 14px; background: #fff8; }
+  .note ol.steps li { counter-increment: s; position: relative; padding: 6px 0 6px 2.2em; font-variant-numeric: tabular-nums; }
+  .note ol.steps li + li { border-top: 1px dashed rgba(47, 58, 74, 0.25); }
+  .note ol.steps li::before { content: counter(s); position: absolute; left: 0; top: 7px; width: 1.6em; height: 1.6em; border-radius: 50%; background: var(--ink); color: var(--paper); font-family: var(--mono); font-size: 13px; line-height: 1.6em; text-align: center; }
+  .note .fine { font-size: 14px; color: var(--ink-3); }
+  .note figure { margin: 22px auto; max-width: 440px; }
+  .note figure img { width: 100%; height: auto; border: 1.5px solid var(--line); border-radius: 14px; }
+  .note figcaption { margin-top: 6px; font-size: 13px; color: var(--ink-3); text-align: center; }
+  .note .box { margin-top: 40px; padding: 4px 22px 10px; border: 1.5px solid var(--line); border-radius: 14px; }
+  .note .box h2 { margin-top: 18px; font-size: 20px; }
+  .note .srcs li { overflow-wrap: anywhere; }
+  .note .svc { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 28px; padding: 18px 22px; background: var(--latte); border-radius: 14px; }
+  .note .svc p { margin: 0; flex: 1 1 260px; }
+  .note .svc .btn { margin: 0; }
+  .nlist { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+  .note .nlist { padding: 0; }   /* 蓋掉 .note ul 的左內距，卡片左緣和標題對齊 */
+  .note .nlist li + li { margin-top: 0; }
+  .nlist a { display: flex; gap: 14px; height: 100%; padding: 14px; border: 1.5px solid var(--line); border-radius: 16px; text-decoration: none; background: #fff8; }
+  .nlist img { flex: 0 0 96px; width: 96px; height: 120px; object-fit: cover; border-radius: 10px; }
+  .nlist b { display: block; font-family: var(--serif); font-size: 18px; line-height: 1.45; }
+  .nlist span { display: block; margin-top: 6px; font-size: 14px; color: var(--ink-2); }
+  .sv-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
+  .sv-acts .btn { margin: 0; }
+</style>
+<style>
+  /* 相關技術筆記（服務頁底部、文章頁底部共用） */
+  .rel-notes { padding-top: 24px; padding-bottom: 8px; }
+  .rel-notes h2 { font-family: var(--serif); font-size: 24px; margin: 0 0 14px; }
+  .rel-notes ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .rel-notes li a { display: block; height: 100%; padding: 16px 18px; border: 1.5px solid var(--line); border-radius: 14px; text-decoration: none; background: #fff8; }
+  .rel-notes li b { display: block; font-family: var(--serif); font-size: 17px; line-height: 1.5; }
+  .rel-notes li span { display: block; margin-top: 6px; font-size: 14px; color: var(--ink-2); }
+  .rel-notes p { margin: 14px 0 0; }
+  .kw { word-break: keep-all; overflow-wrap: anywhere; }   /* 標題只在片語之間（<wbr>）換行 */
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://speesso.com/#org","name":"速倍速科技有限公司","alternateName":["SPEESSO","Speesso"],"url":"https://speesso.com/","email":"austin@speesso.com","taxID":"62247268","address":{"@type":"PostalAddress","addressCountry":"TW"},"sameAs":["https://www.instagram.com/speessooo/","https://www.facebook.com/profile.php?id=61586292744102","https://line.me/R/ti/p/@speesso"],"knowsAbout":["產品設計開發","工程顧問","外包工程師","機構設計外包","機構設計","電子控制","原型開發","CAD","CAE","FEA","CFD","熱分析","SOLIDWORKS Simulation","SOLIDWORKS Flow Simulation"]},{"@type":"Article","@id":"https://speesso.com/notes/12v-voltage-drop.html#article","headline":"電線拉太長，12V 的電到設備只剩 11.37V","description":"12 V、12 W 的設備以 1 A 固定電流估算，單程 15 公尺用 AWG 18 銅線，正負兩條合計 30 公尺，線上掉 0.63 V。附壓降步驟、換粗線與改 24 V 的比較。","image":["https://speesso.com/assets/notes/12v-voltage-drop-01.jpg","https://speesso.com/assets/notes/12v-voltage-drop-04.jpg","https://speesso.com/assets/notes/12v-voltage-drop-06.jpg"],"datePublished":"2026-12-31","dateModified":"2026-12-31","author":{"@type":"Organization","@id":"https://speesso.com/#org","name":"速倍速科技有限公司","url":"https://speesso.com/"},"publisher":{"@id":"https://speesso.com/#org"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://speesso.com/notes/12v-voltage-drop.html"},"inLanguage":"zh-Hant","isPartOf":{"@id":"https://speesso.com/notes/#collection"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://speesso.com/"},{"@type":"ListItem","position":2,"name":"技術筆記","item":"https://speesso.com/notes/"},{"@type":"ListItem","position":3,"name":"電線拉太長，12V 的電到設備只剩 11.37V","item":"https://speesso.com/notes/12v-voltage-drop.html"}]},{"@type":"FAQPage","@id":"https://speesso.com/notes/12v-voltage-drop.html#faq","mainEntity":[{"@type":"Question","name":"只算單程的線長會怎樣？","acceptedAnswer":{"@type":"Answer","text":"電要出去也要回來，正負兩條線都要算。單程 15 公尺只算 15 公尺的話，就少估了一半。"}},{"@type":"Question","name":"換成 1.5 mm² 的線，還會掉多少？","acceptedAnswer":{"@type":"Answer","text":"同樣 15 公尺、1 A，換成 1.5 mm² 的線還會掉約 0.345 V，占 2.9%（估算：20 °C 銅電阻率約 0.0172 Ω·mm²/m，0.0172 ÷ 1.5 ≈ 0.0115 Ω/m，× 30 m × 1 A ≈ 0.345 V；未含接點電阻）。"}},{"@type":"Question","name":"12V LED 燈條可以直接套這個算法嗎？","acceptedAnswer":{"@type":"Answer","text":"不能直接套。這個試算假設負載都在線尾；燈條這種沿路分布的負載，掉法不一樣。"}}]}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FY1YP67T1N"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-FY1YP67T1N');
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'',m=h.indexOf('line.me')>=0?'line':(h.indexOf('mailto:')===0?'email':'');if(m)gtag('event','contact_click',{method:m,link_text:(a.textContent||'').trim().slice(0,40)});});
+</script>
+</head>
+<body>
+
+<header>
+  <nav class="wrap nav" aria-label="主選單">
+    <a class="logo" href="../">SPEESSO</a>
+    <div class="nav-links">
+      <a class="nav-hide-sm" href="../#story">我們的產品</a>
+      <a class="nav-hide-sm" href="../services.html">服務項目</a>
+      <a class="nav-hide-sm" href="../partners.html">合作試行</a>
+      <a class="nav-hide-sm" href="../flownest.html">FlowNest</a>
+      <a class="nav-notes" href="../notes/" aria-current="page">技術筆記</a>
+      <a class="btn btn-ink" href="#apply">聯絡我們</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+  <nav class="wrap crumbs" aria-label="麵包屑"><ol><li><a href="../">首頁</a></li><li><a href="./">技術筆記</a></li><li><span aria-current="page">電線拉太長，12V 的電到設備只剩 11.37V</span></li></ol></nav>
+  <article class="wrap note">
+    <p class="eyebrow">TECH NOTES · 技術筆記</p>
+    <h1><span class="kw">電線拉太長，<wbr>12V 的電<wbr>到設備<wbr>只剩 11.37V</span></h1>
+    <p class="meta">速倍速科技 · <time datetime="2026-12-31">2026-12-31</time></p>
+    <p class="answer">會。12 V 電源接一個 12 W 的設備，以額定值估得 1 A、當成固定電流；單程 15 公尺用 AWG 18 銅線，正負兩條加起來是 30 公尺，線上掉 0.63 V，設備只拿到 11.37 V，少了 5.25%。</p>
+
+    <h2>電線拉太長，設備真的會拿不到電壓嗎？</h2>
+    <figure><img src="../assets/notes/12v-voltage-drop-01.jpg" alt="電源端 12 V、設備端 11.37 V，單程 15 m 的線上少了 0.63 V" width="720" height="900" fetchpriority="high"><figcaption>電源端 12 V、設備端 11.37 V，單程 15 m 的線上少了 0.63 V</figcaption></figure>
+    <p>有網友在論壇求助：他在約 500 呎、也就是約 150 公尺長的車道盡頭裝監視器，用網路線裡的兩對線供電，一到晚上紅外線燈就很暗。他用可調電源測，晚上電源端要調到約 18 V，攝影機那端才有 11 V，白天掉得比較少。</p>
+    <p>差別在電流，晚上約 500 mA，白天約 100 mA，電流越大，線上掉的電壓越多。更麻煩的是，晚上把電壓調高，天亮電流一變小，攝影機可能吃到 15.25 V。他的線比較長、線徑也不同，不能直接和下面的試算比。</p>
+
+    <h2>12V 電壓降怎麼算？</h2>
+    <ol class="steps">
+      <li>條件：12 V 電源接一個 12 W 的燈或小風扇，以額定 12 W ÷ 12 V 估得 1 A，當成固定電流代入。</li>
+      <li>電源到設備單程 15 m，用 AWG 18（約 0.82 mm²）的銅線，每公尺電阻約 0.021 Ω。</li>
+      <li>正負兩條線加起來：15 m × 2 = 30 m。</li>
+      <li>線電阻：0.021 Ω/m × 30 m = 0.63 Ω。</li>
+      <li>線上掉的電壓：1 A × 0.63 Ω = 0.63 V。</li>
+      <li>設備端：12 − 0.63 = 11.37 V，少了 5.25%。</li>
+    </ol>
+    <figure><img src="../assets/notes/12v-voltage-drop-04.jpg" alt="AWG 18 線單程 15 m、來回 30 m，1 A 電流在線上掉 0.63 V" width="720" height="900" loading="lazy" decoding="async"><figcaption>AWG 18 線單程 15 m、來回 30 m，1 A 電流在線上掉 0.63 V</figcaption></figure>
+
+    <h2>算壓降，為什麼線長要乘以 2？</h2>
+    <p>電要出去也要回來，正負兩條線都有電阻，都要算。單程 15 公尺，其實走了 30 公尺。只算 15 公尺的話，就少估了一半。</p>
+
+    <h2>換粗線還是改 24V，哪個掉得少？</h2>
+    <ul>
+      <li>同樣 15 公尺、1 A，換成 1.5 mm² 的線，還會掉約 0.345 V，占 2.9%（估算：20 °C 銅電阻率約 0.0172 Ω·mm²/m，0.0172 ÷ 1.5 ≈ 0.0115 Ω/m，× 30 m × 1 A ≈ 0.345 V；未含接點電阻）。</li>
+      <li>改用 24 V 的設備，同樣 12 W 電流只要 0.5 A，線不換，只掉 0.315 V，占 1.31%。</li>
+      <li>同樣額定 12 W、同一條線、以固定電流估算時，電壓加倍，掉的比例變成四分之一，前提是設備本身有 24 V 的版本。</li>
+    </ul>
+    <figure><img src="../assets/notes/12v-voltage-drop-06.jpg" alt="三種配線的壓降比較，皆為估算：線溫 20 °C，1.5 mm² 銅線以每公尺 0.0115 Ω 計，未含接點電阻" width="720" height="900" loading="lazy" decoding="async"><figcaption>三種配線的壓降比較，皆為估算：線溫 20 °C，1.5 mm² 銅線以每公尺 0.0115 Ω 計，未含接點電阻</figcaption></figure>
+
+    <h2>怎麼量線上掉了多少電壓？</h2>
+    <p>設備開著，用三用電表量電源輸出端，再量設備接線處，兩個數字相減就是線上掉的電壓。再翻設備的規格書，看最低能接受幾 V，決定要換線、縮短距離，還是改 24 V。</p>
+
+    <section class="box limits">
+      <h2>適用限制</h2>
+      <ul>
+        <li>這個試算假設負載都在線尾、電流固定，線溫 20 °C，沒算接頭和端子的電阻。</li>
+        <li>燈條這種沿路分布的負載，掉法不一樣。</li>
+        <li>只適用低壓直流，不處理交流和線材安規。</li>
+      </ul>
+    </section>
+
+    <section class="box srcs">
+      <h2>案例與數據出處</h2>
+      <ul>
+        <li><a href="https://www.cctvforum.com/topic/24290-how-much-voltage-can-a-dc-ir-camera-take/" rel="noopener">CCTVForum，2011-10-10，How much voltage can a DC IR camera take??</a> <span class="dom">cctvforum.com</span></li>
+        <li><a href="https://en.wikipedia.org/wiki/American_wire_gauge" rel="noopener">線阻依據：Wikipedia，American wire gauge（AWG 18，20 °C，20.95 mΩ/m）</a> <span class="dom">en.wikipedia.org</span></li>
+      </ul>
+    </section>
+
+    <div class="svc">
+      <p><b>需要電子與控制、產品設計開發協助？</b><br>服務項目包含機構設計外包、3D 建模、FEA 結構分析、CFD 流場與熱分析，可單案委託或按時數支援。</p>
+      <a class="btn btn-ink" href="../services.html">看服務項目</a>
+    </div>
+  </article>
+
+  <section class="wrap faq">
+    <h2>常見問題</h2>
+    <div class="faq-grid">
+      <div>
+        <details><summary>只算單程的線長會怎樣？</summary><p>電要出去也要回來，正負兩條線都要算。單程 15 公尺只算 15 公尺的話，就少估了一半。</p></details>
+        <details><summary>換成 1.5 mm² 的線，還會掉多少？</summary><p>同樣 15 公尺、1 A，換成 1.5 mm² 的線還會掉約 0.345 V，占 2.9%（估算：20 °C 銅電阻率約 0.0172 Ω·mm²/m，0.0172 ÷ 1.5 ≈ 0.0115 Ω/m，× 30 m × 1 A ≈ 0.345 V；未含接點電阻）。</p></details>
+      </div>
+      <div>
+        <details><summary>12V LED 燈條可以直接套這個算法嗎？</summary><p>不能直接套。這個試算假設負載都在線尾；燈條這種沿路分布的負載，掉法不一樣。</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 相關技術筆記 -->
+  <section class="wrap rel-notes">
+    <h2>其他技術筆記</h2>
+    <ul>
+        <li><a href="../notes/draft-angle-pcb.html"><b><span class="kw">開口 80 mm <wbr>的塑膠盒，<wbr>75 mm 的電路板<wbr>卻放不到底</span></b><span>本例兩側各 5° 拔模，開口 80 mm、深 40 mm 的盒子底部只剩約 73.0 mm，75 mm 的板卡在半路。</span></a></li>
+        <li><a href="../notes/bolt-torque-preload.html"><b><span class="kw">直升機起飛 5 秒<wbr>就故障，<wbr>原因之一是<wbr>螺絲沾到油</span></b><span>M10 鎖 45 N·m 的算例：K 由 0.20 降到 0.12，夾緊力從 22.5 kN 變 37.5 kN，約 1.67 倍。</span></a></li>
+        <li><a href="../notes/door-negative-pressure.html"><b><span class="kw">廚房關了<wbr>一台補風機，<wbr>店門重到<wbr>要兩隻手<wbr>才拉得開</span></b><span>排風比補風多，往外拉的門會被壓住。本例 90×210 公分的門、把手離鉸鏈 80 公分，門外高 20 Pa，拉門要多出約 21 N。</span></a></li>
+    </ul>
+    <p><a href="../notes/">看全部技術筆記</a></p>
+  </section>
+
+  <!-- 洽詢 -->
+  <section class="wrap apply" id="apply">
+    <div class="apply-card">
+      <div class="apply-head">
+        <h2>合作洽詢</h2>
+        <p>加入 LINE 官方帳號或來信 <a href="mailto:austin@speesso.com">austin@speesso.com</a>，附上圖面、模型或照片，說明想解決的問題。我們會在三個工作天內回覆。</p>
+      </div>
+      <div class="sv-acts" style="justify-content:flex-start;margin-top:0">
+        <a class="btn btn-ink" href="https://line.me/R/ti/p/@speesso">加 LINE @speesso</a>
+        <a class="btn btn-line" href="mailto:austin@speesso.com">來信洽詢</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<svg class="foot-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+  <path class="w1" d="M0 40 C200 10 420 70 700 34 C980 0 1220 58 1440 22 V120 H0 Z"/>
+  <path class="edge" d="M-10 38 C200 8 420 72 700 36 C980 2 1220 60 1450 24"/>
+  <path class="w2" d="M0 66 C260 36 480 96 760 62 C1030 30 1240 86 1440 52 V120 H0 Z"/>
+  <path class="w3" d="M0 86 C230 64 500 112 800 84 C1060 60 1250 104 1440 78 V120 H0 Z"/>
+  <path class="front" d="M0 104 C280 86 520 122 820 102 C1080 86 1260 116 1440 98 V120 H0 Z"/>
+</svg>
+<footer class="footer">
+  <div class="wrap">
+    <a class="lockup" href="../" aria-label="SPEESSO 首頁">
+      <span class="s3" aria-hidden="true"><span class="s-part">S</span><span class="sup-3">3</span></span>
+      <span class="brand-text">SPEESSO</span>
+    </a>
+    <div class="info">
+      <span>速倍速科技有限公司 · 統一編號 62247268</span>
+      <a href="../services.html">機構設計與工程分析服務</a>
+      <a href="../notes/">技術筆記</a>
+      <a href="https://line.me/R/ti/p/@speesso">LINE @speesso</a>
+      <a href="mailto:austin@speesso.com">austin@speesso.com</a>
+      <a href="https://www.instagram.com/speessooo/">Instagram @speessooo</a>
+      <a href="https://www.facebook.com/profile.php?id=61586292744102">Facebook Speesso</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

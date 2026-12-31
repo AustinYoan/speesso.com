@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>塑膠外殼拔模角：電路板為什麼放不到底｜SPEESSO</title>
+<meta name="description" content="兩側內壁朝底部內收時，可用寬度隨深度縮小。本例開口 80 mm、深 40 mm、兩側各 5°，底部只剩約 73.0 mm。附內寬計算步驟與咬花拔模角參考。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;900&family=Noto+Sans+TC:wght@400;700&family=DM+Serif+Display&family=IBM+Plex+Mono:wght@400;600&family=Teko:wght@300;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="canonical" href="https://speesso.com/notes/draft-angle-pcb.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://speesso.com/notes/draft-angle-pcb.html">
+<meta property="og:title" content="塑膠外殼拔模角：電路板為什麼放不到底｜SPEESSO">
+<meta property="og:description" content="兩側內壁朝底部內收時，可用寬度隨深度縮小。本例開口 80 mm、深 40 mm、兩側各 5°，底部只剩約 73.0 mm。附內寬計算步驟與咬花拔模角參考。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://speesso.com/notes/draft-angle-pcb.html">
+<meta property="og:site_name" content="SPEESSO">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://speesso.com/assets/notes/draft-angle-pcb-01.jpg">
+<meta property="og:image:width" content="720">
+<meta property="og:image:height" content="900">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-31">
+<style>
+  /* 技術筆記：沿用 site.css 的色票、字型、faq、apply；這裡只補文章版面 */
+  .crumbs { max-width: 808px; font-family: var(--mono); font-size: 13px; color: var(--ink-3); padding-top: 4px; }
+  .crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 8px; }
+  .crumbs li + li::before { content: "›"; margin-right: 8px; }
+  .crumbs a { color: var(--ink-2); }
+  .crumbs.wide { max-width: 1200px; }   /* 目錄頁：和下方 1200px 的標題區同寬，左緣對齊 */
+  .note .srcs .dom { font-family: var(--mono); font-size: 13px; color: var(--ink-3); }
+  .note { max-width: 808px; padding-bottom: 16px; }
+  .note h1 { font-family: var(--serif); font-weight: 900; font-size: clamp(28px, 5vw, 40px); line-height: 1.35; margin: 10px 0 8px; }
+  .note .meta { margin: 0; font-family: var(--mono); font-size: 13px; color: var(--ink-3); }
+  .note .answer { margin: 22px 0 8px; padding: 14px 18px; font-size: 18px; background: var(--sheet); border-left: 4px solid var(--gold); border-radius: 0 12px 12px 0; }
+  .note h2 { font-family: var(--serif); font-size: 23px; line-height: 1.45; margin: 44px 0 12px; }
+  .note p { margin: 0 0 14px; overflow-wrap: anywhere; }
+  .note ul { margin: 0 0 14px; padding-left: 1.3em; }
+  .note ul li + li { margin-top: 6px; }
+  .note ol.steps { counter-reset: s; list-style: none; margin: 8px 0 16px; padding: 14px 18px; border: 1.5px dashed var(--line); border-radius: 14px; background: #fff8; }
+  .note ol.steps li { counter-increment: s; position: relative; padding: 6px 0 6px 2.2em; font-variant-numeric: tabular-nums; }
+  .note ol.steps li + li { border-top: 1px dashed rgba(47, 58, 74, 0.25); }
+  .note ol.steps li::before { content: counter(s); position: absolute; left: 0; top: 7px; width: 1.6em; height: 1.6em; border-radius: 50%; background: var(--ink); color: var(--paper); font-family: var(--mono); font-size: 13px; line-height: 1.6em; text-align: center; }
+  .note .fine { font-size: 14px; color: var(--ink-3); }
+  .note figure { margin: 22px auto; max-width: 440px; }
+  .note figure img { width: 100%; height: auto; border: 1.5px solid var(--line); border-radius: 14px; }
+  .note figcaption { margin-top: 6px; font-size: 13px; color: var(--ink-3); text-align: center; }
+  .note .box { margin-top: 40px; padding: 4px 22px 10px; border: 1.5px solid var(--line); border-radius: 14px; }
+  .note .box h2 { margin-top: 18px; font-size: 20px; }
+  .note .srcs li { overflow-wrap: anywhere; }
+  .note .svc { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 28px; padding: 18px 22px; background: var(--latte); border-radius: 14px; }
+  .note .svc p { margin: 0; flex: 1 1 260px; }
+  .note .svc .btn { margin: 0; }
+  .nlist { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+  .note .nlist { padding: 0; }   /* 蓋掉 .note ul 的左內距，卡片左緣和標題對齊 */
+  .note .nlist li + li { margin-top: 0; }
+  .nlist a { display: flex; gap: 14px; height: 100%; padding: 14px; border: 1.5px solid var(--line); border-radius: 16px; text-decoration: none; background: #fff8; }
+  .nlist img { flex: 0 0 96px; width: 96px; height: 120px; object-fit: cover; border-radius: 10px; }
+  .nlist b { display: block; font-family: var(--serif); font-size: 18px; line-height: 1.45; }
+  .nlist span { display: block; margin-top: 6px; font-size: 14px; color: var(--ink-2); }
+  .sv-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
+  .sv-acts .btn { margin: 0; }
+</style>
+<style>
+  /* 相關技術筆記（服務頁底部、文章頁底部共用） */
+  .rel-notes { padding-top: 24px; padding-bottom: 8px; }
+  .rel-notes h2 { font-family: var(--serif); font-size: 24px; margin: 0 0 14px; }
+  .rel-notes ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .rel-notes li a { display: block; height: 100%; padding: 16px 18px; border: 1.5px solid var(--line); border-radius: 14px; text-decoration: none; background: #fff8; }
+  .rel-notes li b { display: block; font-family: var(--serif); font-size: 17px; line-height: 1.5; }
+  .rel-notes li span { display: block; margin-top: 6px; font-size: 14px; color: var(--ink-2); }
+  .rel-notes p { margin: 14px 0 0; }
+  .kw { word-break: keep-all; overflow-wrap: anywhere; }   /* 標題只在片語之間（<wbr>）換行 */
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://speesso.com/#org","name":"速倍速科技有限公司","alternateName":["SPEESSO","Speesso"],"url":"https://speesso.com/","email":"austin@speesso.com","taxID":"62247268","address":{"@type":"PostalAddress","addressCountry":"TW"},"sameAs":["https://www.instagram.com/speessooo/","https://www.facebook.com/profile.php?id=61586292744102","https://line.me/R/ti/p/@speesso"],"knowsAbout":["產品設計開發","工程顧問","外包工程師","機構設計外包","機構設計","電子控制","原型開發","CAD","CAE","FEA","CFD","熱分析","SOLIDWORKS Simulation","SOLIDWORKS Flow Simulation"]},{"@type":"Article","@id":"https://speesso.com/notes/draft-angle-pcb.html#article","headline":"開口 80 mm 的塑膠盒，75 mm 的電路板卻放不到底","description":"兩側內壁朝底部內收時，可用寬度隨深度縮小。本例開口 80 mm、深 40 mm、兩側各 5°，底部只剩約 73.0 mm。附內寬計算步驟與咬花拔模角參考。","image":["https://speesso.com/assets/notes/draft-angle-pcb-01.jpg","https://speesso.com/assets/notes/draft-angle-pcb-04.jpg","https://speesso.com/assets/notes/draft-angle-pcb-05.jpg"],"datePublished":"2026-12-31","dateModified":"2026-12-31","author":{"@type":"Organization","@id":"https://speesso.com/#org","name":"速倍速科技有限公司","url":"https://speesso.com/"},"publisher":{"@id":"https://speesso.com/#org"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://speesso.com/notes/draft-angle-pcb.html"},"inLanguage":"zh-Hant","isPartOf":{"@id":"https://speesso.com/notes/#collection"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://speesso.com/"},{"@type":"ListItem","position":2,"name":"技術筆記","item":"https://speesso.com/notes/"},{"@type":"ListItem","position":3,"name":"開口 80 mm 的塑膠盒，75 mm 的電路板卻放不到底","item":"https://speesso.com/notes/draft-angle-pcb.html"}]},{"@type":"FAQPage","@id":"https://speesso.com/notes/draft-angle-pcb.html#faq","mainEntity":[{"@type":"Question","name":"只拿開口寬度核對電路板，可以嗎？","acceptedAnswer":{"@type":"Answer","text":"不夠。兩側都朝底部內收的盒子裡，板子裝得越深，可用的內寬就越小。要在圖面上標出電路板安裝高度的可用內寬。"}},{"@type":"Question","name":"輕度、中度噴砂咬花，拔模角要幾度？","acceptedAnswer":{"@type":"Answer","text":"一間射出成型供應商對輕度與中度噴砂咬花分別要求至少 3°、5°。實際角度看咬花做在哪一面與模具廠回饋。"}},{"@type":"Question","name":"這個算法有算到圓角、肋和螺絲柱嗎？","acceptedAnswer":{"@type":"Answer","text":"沒有。試算假設兩側對稱，底部圓角、肋、螺絲柱、卡榫與裝配間隙都要另外核對。"}}]}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FY1YP67T1N"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-FY1YP67T1N');
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'',m=h.indexOf('line.me')>=0?'line':(h.indexOf('mailto:')===0?'email':'');if(m)gtag('event','contact_click',{method:m,link_text:(a.textContent||'').trim().slice(0,40)});});
+</script>
+</head>
+<body>
+
+<header>
+  <nav class="wrap nav" aria-label="主選單">
+    <a class="logo" href="../">SPEESSO</a>
+    <div class="nav-links">
+      <a class="nav-hide-sm" href="../#story">我們的產品</a>
+      <a class="nav-hide-sm" href="../services.html">服務項目</a>
+      <a class="nav-hide-sm" href="../partners.html">合作試行</a>
+      <a class="nav-hide-sm" href="../flownest.html">FlowNest</a>
+      <a class="nav-notes" href="../notes/" aria-current="page">技術筆記</a>
+      <a class="btn btn-ink" href="#apply">聯絡我們</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+  <nav class="wrap crumbs" aria-label="麵包屑"><ol><li><a href="../">首頁</a></li><li><a href="./">技術筆記</a></li><li><span aria-current="page">開口 80 mm 的塑膠盒，75 mm 的電路板卻放不到底</span></li></ol></nav>
+  <article class="wrap note">
+    <p class="eyebrow">TECH NOTES · 技術筆記</p>
+    <h1><span class="kw">開口 80 mm <wbr>的塑膠盒，<wbr>75 mm 的電路板<wbr>卻放不到底</span></h1>
+    <p class="meta">速倍速科技 · <time datetime="2026-12-31">2026-12-31</time></p>
+    <p class="answer">因為射出外殼的內壁有拔模角，兩側朝底部內收。開口內寬 80 mm、深 40 mm、兩側各 5° 時，底部只剩約 73.0 mm，75 mm 的板約在開口下方 29 mm 就碰到兩側。</p>
+
+    <h2>電子盒的圖面，為什麼要標最窄內部尺寸？</h2>
+    <figure><img src="../assets/notes/draft-angle-pcb-01.jpg" alt="開口 80 mm 的塑膠盒，75 mm 電路板卡在半路，底部 73 mm" width="720" height="900" fetchpriority="high"><figcaption>開口 80 mm 的塑膠盒，75 mm 電路板卡在半路，底部 73 mm</figcaption></figure>
+    <p>一張市售塑膠電子盒的圖面，在剖面上特別標出「最窄內部尺寸」56.67 mm。另一個方向的剖面標了 97.17 mm，盒身側視圖還標了約 1° 的拔模角。選盒時，這些標註會把你從最容易量到的開口，帶到板子真正要經過的地方。</p>
+    <p>如果已經把接頭和固定孔排好，只拿開口寬度核對電路板，就可能在板子往下放時才發現兩側空間不足。</p>
+
+    <h2>拔模角是什麼？盒子為什麼越往下越窄？</h2>
+    <p>射出外殼的內壁可以做成和脫模方向有一點夾角，讓型芯抽出時能離開側壁。這個夾角叫拔模角。在兩側都朝底部內收的盒子裡，板子裝得越深，可用的內寬就越小。縮多少，由裝配深度和兩側內壁的角度一起決定。</p>
+
+    <h2>加了拔模角，底部內寬會縮小多少？</h2>
+    <ol class="steps">
+      <li>假設開口內寬 80 mm、深 40 mm，兩側內壁各取 5°。</li>
+      <li>每側內縮：40 × tan 5° ≈ 3.5 mm。</li>
+      <li>底部內寬：80 mm 減去兩側約 7 mm，剩約 73.0 mm。</li>
+      <li>同樣開口和深度，若兩側各取 1°，底部還有約 78.6 mm。</li>
+    </ol>
+    <figure><img src="../assets/notes/draft-angle-pcb-04.jpg" alt="開口 80 mm、深 40 mm、兩側各 5° 的剖面，底部 73.0 mm，板在 29 mm 處卡住" width="720" height="900" loading="lazy" decoding="async"><figcaption>開口 80 mm、深 40 mm、兩側各 5° 的剖面，底部 73.0 mm，板在 29 mm 處卡住</figcaption></figure>
+
+    <h2>75 mm 的電路板會停在哪裡？</h2>
+    <ol class="steps">
+      <li>5° 時，底部約比 75 mm 板寬少 2 mm。</li>
+      <li>把公式倒過來，求內寬剛好等於板寬的深度：板約在開口下方 29 mm 就碰到兩側。</li>
+      <li>若改成 3°，底部比板寬多約 0.8 mm，這是兩側合計的幾何餘量。</li>
+    </ol>
+    <figure><img src="../assets/notes/draft-angle-pcb-05.jpg" alt="本試算的幾何空間：兩側斜 1°、3° 放得到底，斜 5° 卡在半路；圓角、肋與安裝間隙需另查" width="720" height="900" loading="lazy" decoding="async"><figcaption>本試算的幾何空間：兩側斜 1°、3° 放得到底，斜 5° 卡在半路；圓角、肋與安裝間隙需另查</figcaption></figure>
+
+    <h2>外殼有咬花，拔模角要抓幾度？</h2>
+    <p>一間射出成型供應商對輕度與中度噴砂咬花分別要求至少 3°、5°。實際角度看咬花做在哪一面與模具廠回饋。</p>
+
+    <h2>怎麼確認電路板放得到底？</h2>
+    <p>在圖面上加一條尺寸線，標出電路板安裝高度的可用內寬。要開模，就帶著這張剖面向模具廠確認內壁表面與最低拔模角。選現成盒也能用同一個尺寸向供應商核對。</p>
+
+    <section class="box limits">
+      <h2>適用限制</h2>
+      <ul>
+        <li>試算假設兩側對稱。</li>
+        <li>底部圓角、肋、螺絲柱、卡榫與裝配間隙都要另外核對。</li>
+      </ul>
+    </section>
+
+    <section class="box srcs">
+      <h2>案例與數據出處</h2>
+      <ul>
+        <li><a href="https://www.hammfg.com/files/parts/pdf/1594CGY.pdf#page=1" rel="noopener">塑膠電子盒 1594C 型錄圖面（PDF）</a> <span class="dom">hammfg.com</span></li>
+        <li><a href="https://www.protolabs.com/resources/design-tips/sorting-through-surface-finishes/" rel="noopener">拔模角依據：Injection Molding Surface Finishes（射出成型供應商設計指南）</a> <span class="dom">protolabs.com</span></li>
+      </ul>
+    </section>
+
+    <div class="svc">
+      <p><b>需要塑膠外殼與機構設計、3D 建模協助？</b><br>服務項目包含機構設計外包、3D 建模、FEA 結構分析、CFD 流場與熱分析，可單案委託或按時數支援。</p>
+      <a class="btn btn-ink" href="../services.html">看服務項目</a>
+    </div>
+  </article>
+
+  <section class="wrap faq">
+    <h2>常見問題</h2>
+    <div class="faq-grid">
+      <div>
+        <details><summary>只拿開口寬度核對電路板，可以嗎？</summary><p>不夠。兩側都朝底部內收的盒子裡，板子裝得越深，可用的內寬就越小。要在圖面上標出電路板安裝高度的可用內寬。</p></details>
+        <details><summary>輕度、中度噴砂咬花，拔模角要幾度？</summary><p>一間射出成型供應商對輕度與中度噴砂咬花分別要求至少 3°、5°。實際角度看咬花做在哪一面與模具廠回饋。</p></details>
+      </div>
+      <div>
+        <details><summary>這個算法有算到圓角、肋和螺絲柱嗎？</summary><p>沒有。試算假設兩側對稱，底部圓角、肋、螺絲柱、卡榫與裝配間隙都要另外核對。</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 相關技術筆記 -->
+  <section class="wrap rel-notes">
+    <h2>其他技術筆記</h2>
+    <ul>
+        <li><a href="../notes/bolt-torque-preload.html"><b><span class="kw">直升機起飛 5 秒<wbr>就故障，<wbr>原因之一是<wbr>螺絲沾到油</span></b><span>M10 鎖 45 N·m 的算例：K 由 0.20 降到 0.12，夾緊力從 22.5 kN 變 37.5 kN，約 1.67 倍。</span></a></li>
+        <li><a href="../notes/door-negative-pressure.html"><b><span class="kw">廚房關了<wbr>一台補風機，<wbr>店門重到<wbr>要兩隻手<wbr>才拉得開</span></b><span>排風比補風多，往外拉的門會被壓住。本例 90×210 公分的門、把手離鉸鏈 80 公分，門外高 20 Pa，拉門要多出約 21 N。</span></a></li>
+        <li><a href="../notes/square-tube-stiffness.html"><b><span class="kw">同樣重的鋼，<wbr>做成方管<wbr>比平放的扁鋼<wbr>硬 12 倍</span></b><span>本例同材同長等重、指定截面，方管的抗彎剛性約為平放扁鋼的 12.65 倍；相同外緣彎曲應力下，彎矩比約 4.6。</span></a></li>
+    </ul>
+    <p><a href="../notes/">看全部技術筆記</a></p>
+  </section>
+
+  <!-- 洽詢 -->
+  <section class="wrap apply" id="apply">
+    <div class="apply-card">
+      <div class="apply-head">
+        <h2>合作洽詢</h2>
+        <p>加入 LINE 官方帳號或來信 <a href="mailto:austin@speesso.com">austin@speesso.com</a>，附上圖面、模型或照片，說明想解決的問題。我們會在三個工作天內回覆。</p>
+      </div>
+      <div class="sv-acts" style="justify-content:flex-start;margin-top:0">
+        <a class="btn btn-ink" href="https://line.me/R/ti/p/@speesso">加 LINE @speesso</a>
+        <a class="btn btn-line" href="mailto:austin@speesso.com">來信洽詢</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<svg class="foot-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+  <path class="w1" d="M0 40 C200 10 420 70 700 34 C980 0 1220 58 1440 22 V120 H0 Z"/>
+  <path class="edge" d="M-10 38 C200 8 420 72 700 36 C980 2 1220 60 1450 24"/>
+  <path class="w2" d="M0 66 C260 36 480 96 760 62 C1030 30 1240 86 1440 52 V120 H0 Z"/>
+  <path class="w3" d="M0 86 C230 64 500 112 800 84 C1060 60 1250 104 1440 78 V120 H0 Z"/>
+  <path class="front" d="M0 104 C280 86 520 122 820 102 C1080 86 1260 116 1440 98 V120 H0 Z"/>
+</svg>
+<footer class="footer">
+  <div class="wrap">
+    <a class="lockup" href="../" aria-label="SPEESSO 首頁">
+      <span class="s3" aria-hidden="true"><span class="s-part">S</span><span class="sup-3">3</span></span>
+      <span class="brand-text">SPEESSO</span>
+    </a>
+    <div class="info">
+      <span>速倍速科技有限公司 · 統一編號 62247268</span>
+      <a href="../services.html">機構設計與工程分析服務</a>
+      <a href="../notes/">技術筆記</a>
+      <a href="https://line.me/R/ti/p/@speesso">LINE @speesso</a>
+      <a href="mailto:austin@speesso.com">austin@speesso.com</a>
+      <a href="https://www.instagram.com/speessooo/">Instagram @speessooo</a>
+      <a href="https://www.facebook.com/profile.php?id=61586292744102">Facebook Speesso</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

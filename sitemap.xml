@@ -2,62 +2,107 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://speesso.com/</loc>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://speesso.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://speesso.com/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://speesso.com/"/>
   </url>
   <url>
     <loc>https://speesso.com/en/</loc>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://speesso.com/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://speesso.com/en/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://speesso.com/"/>
   </url>
   <url>
     <loc>https://speesso.com/services.html</loc>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://speesso.com/services.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://speesso.com/en/services.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://speesso.com/services.html"/>
   </url>
   <url>
     <loc>https://speesso.com/en/services.html</loc>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://speesso.com/services.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://speesso.com/en/services.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://speesso.com/services.html"/>
   </url>
   <url>
     <loc>https://speesso.com/partners.html</loc>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://speesso.com/partners.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://speesso.com/en/partners.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://speesso.com/partners.html"/>
   </url>
   <url>
     <loc>https://speesso.com/en/partners.html</loc>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://speesso.com/partners.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://speesso.com/en/partners.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://speesso.com/partners.html"/>
   </url>
   <url>
     <loc>https://speesso.com/flownest.html</loc>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://speesso.com/flownest.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://speesso.com/en/flownest.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://speesso.com/flownest.html"/>
   </url>
   <url>
     <loc>https://speesso.com/en/flownest.html</loc>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://speesso.com/flownest.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://speesso.com/en/flownest.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://speesso.com/flownest.html"/>
   </url>
   <url>
     <loc>https://speesso.com/flownest-guide.html</loc>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://speesso.com/flownest-guide.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://speesso.com/en/flownest-guide.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://speesso.com/flownest-guide.html"/>
   </url>
   <url>
     <loc>https://speesso.com/en/flownest-guide.html</loc>
+    <lastmod>2026-12-31</lastmod>
     <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://speesso.com/flownest-guide.html"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://speesso.com/en/flownest-guide.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://speesso.com/flownest-guide.html"/>
+  </url>
+  <url>
+    <loc>https://speesso.com/notes/</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://speesso.com/notes/"/>
+  </url>
+  <url>
+    <loc>https://speesso.com/notes/door-negative-pressure.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://speesso.com/notes/door-negative-pressure.html"/>
+  </url>
+  <url>
+    <loc>https://speesso.com/notes/square-tube-stiffness.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://speesso.com/notes/square-tube-stiffness.html"/>
+  </url>
+  <url>
+    <loc>https://speesso.com/notes/tolerance-stack-up.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://speesso.com/notes/tolerance-stack-up.html"/>
+  </url>
+  <url>
+    <loc>https://speesso.com/notes/12v-voltage-drop.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://speesso.com/notes/12v-voltage-drop.html"/>
+  </url>
+  <url>
+    <loc>https://speesso.com/notes/draft-angle-pcb.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://speesso.com/notes/draft-angle-pcb.html"/>
+  </url>
+  <url>
+    <loc>https://speesso.com/notes/bolt-torque-preload.html</loc>
+    <lastmod>2026-12-31</lastmod>
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://speesso.com/notes/bolt-torque-preload.html"/>
   </url>
 </urlset>

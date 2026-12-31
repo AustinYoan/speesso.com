@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>方管與扁鋼的抗彎剛性比較：截面慣性矩試算｜SPEESSO</title>
+<meta name="description" content="本例同材同長等重：20×20 mm 壁厚 2 mm 方管的抗彎剛性約為平放 20×7.2 mm 扁鋼的 12.65 倍，相同外緣彎曲應力下彎矩比約 4.6。附截面慣性矩與撓度算式。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;900&family=Noto+Sans+TC:wght@400;700&family=DM+Serif+Display&family=IBM+Plex+Mono:wght@400;600&family=Teko:wght@300;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="canonical" href="https://speesso.com/notes/square-tube-stiffness.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://speesso.com/notes/square-tube-stiffness.html">
+<meta property="og:title" content="方管與扁鋼的抗彎剛性比較：截面慣性矩試算｜SPEESSO">
+<meta property="og:description" content="本例同材同長等重：20×20 mm 壁厚 2 mm 方管的抗彎剛性約為平放 20×7.2 mm 扁鋼的 12.65 倍，相同外緣彎曲應力下彎矩比約 4.6。附截面慣性矩與撓度算式。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://speesso.com/notes/square-tube-stiffness.html">
+<meta property="og:site_name" content="SPEESSO">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://speesso.com/assets/notes/square-tube-stiffness-01.jpg">
+<meta property="og:image:width" content="720">
+<meta property="og:image:height" content="900">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-31">
+<style>
+  /* 技術筆記：沿用 site.css 的色票、字型、faq、apply；這裡只補文章版面 */
+  .crumbs { max-width: 808px; font-family: var(--mono); font-size: 13px; color: var(--ink-3); padding-top: 4px; }
+  .crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 8px; }
+  .crumbs li + li::before { content: "›"; margin-right: 8px; }
+  .crumbs a { color: var(--ink-2); }
+  .crumbs.wide { max-width: 1200px; }   /* 目錄頁：和下方 1200px 的標題區同寬，左緣對齊 */
+  .note .srcs .dom { font-family: var(--mono); font-size: 13px; color: var(--ink-3); }
+  .note { max-width: 808px; padding-bottom: 16px; }
+  .note h1 { font-family: var(--serif); font-weight: 900; font-size: clamp(28px, 5vw, 40px); line-height: 1.35; margin: 10px 0 8px; }
+  .note .meta { margin: 0; font-family: var(--mono); font-size: 13px; color: var(--ink-3); }
+  .note .answer { margin: 22px 0 8px; padding: 14px 18px; font-size: 18px; background: var(--sheet); border-left: 4px solid var(--gold); border-radius: 0 12px 12px 0; }
+  .note h2 { font-family: var(--serif); font-size: 23px; line-height: 1.45; margin: 44px 0 12px; }
+  .note p { margin: 0 0 14px; overflow-wrap: anywhere; }
+  .note ul { margin: 0 0 14px; padding-left: 1.3em; }
+  .note ul li + li { margin-top: 6px; }
+  .note ol.steps { counter-reset: s; list-style: none; margin: 8px 0 16px; padding: 14px 18px; border: 1.5px dashed var(--line); border-radius: 14px; background: #fff8; }
+  .note ol.steps li { counter-increment: s; position: relative; padding: 6px 0 6px 2.2em; font-variant-numeric: tabular-nums; }
+  .note ol.steps li + li { border-top: 1px dashed rgba(47, 58, 74, 0.25); }
+  .note ol.steps li::before { content: counter(s); position: absolute; left: 0; top: 7px; width: 1.6em; height: 1.6em; border-radius: 50%; background: var(--ink); color: var(--paper); font-family: var(--mono); font-size: 13px; line-height: 1.6em; text-align: center; }
+  .note .fine { font-size: 14px; color: var(--ink-3); }
+  .note figure { margin: 22px auto; max-width: 440px; }
+  .note figure img { width: 100%; height: auto; border: 1.5px solid var(--line); border-radius: 14px; }
+  .note figcaption { margin-top: 6px; font-size: 13px; color: var(--ink-3); text-align: center; }
+  .note .box { margin-top: 40px; padding: 4px 22px 10px; border: 1.5px solid var(--line); border-radius: 14px; }
+  .note .box h2 { margin-top: 18px; font-size: 20px; }
+  .note .srcs li { overflow-wrap: anywhere; }
+  .note .svc { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 28px; padding: 18px 22px; background: var(--latte); border-radius: 14px; }
+  .note .svc p { margin: 0; flex: 1 1 260px; }
+  .note .svc .btn { margin: 0; }
+  .nlist { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+  .note .nlist { padding: 0; }   /* 蓋掉 .note ul 的左內距，卡片左緣和標題對齊 */
+  .note .nlist li + li { margin-top: 0; }
+  .nlist a { display: flex; gap: 14px; height: 100%; padding: 14px; border: 1.5px solid var(--line); border-radius: 16px; text-decoration: none; background: #fff8; }
+  .nlist img { flex: 0 0 96px; width: 96px; height: 120px; object-fit: cover; border-radius: 10px; }
+  .nlist b { display: block; font-family: var(--serif); font-size: 18px; line-height: 1.45; }
+  .nlist span { display: block; margin-top: 6px; font-size: 14px; color: var(--ink-2); }
+  .sv-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
+  .sv-acts .btn { margin: 0; }
+</style>
+<style>
+  /* 相關技術筆記（服務頁底部、文章頁底部共用） */
+  .rel-notes { padding-top: 24px; padding-bottom: 8px; }
+  .rel-notes h2 { font-family: var(--serif); font-size: 24px; margin: 0 0 14px; }
+  .rel-notes ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .rel-notes li a { display: block; height: 100%; padding: 16px 18px; border: 1.5px solid var(--line); border-radius: 14px; text-decoration: none; background: #fff8; }
+  .rel-notes li b { display: block; font-family: var(--serif); font-size: 17px; line-height: 1.5; }
+  .rel-notes li span { display: block; margin-top: 6px; font-size: 14px; color: var(--ink-2); }
+  .rel-notes p { margin: 14px 0 0; }
+  .kw { word-break: keep-all; overflow-wrap: anywhere; }   /* 標題只在片語之間（<wbr>）換行 */
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://speesso.com/#org","name":"速倍速科技有限公司","alternateName":["SPEESSO","Speesso"],"url":"https://speesso.com/","email":"austin@speesso.com","taxID":"62247268","address":{"@type":"PostalAddress","addressCountry":"TW"},"sameAs":["https://www.instagram.com/speessooo/","https://www.facebook.com/profile.php?id=61586292744102","https://line.me/R/ti/p/@speesso"],"knowsAbout":["產品設計開發","工程顧問","外包工程師","機構設計外包","機構設計","電子控制","原型開發","CAD","CAE","FEA","CFD","熱分析","SOLIDWORKS Simulation","SOLIDWORKS Flow Simulation"]},{"@type":"Article","@id":"https://speesso.com/notes/square-tube-stiffness.html#article","headline":"同樣重的鋼，做成方管比平放的扁鋼硬 12 倍","description":"本例同材同長等重：20×20 mm 壁厚 2 mm 方管的抗彎剛性約為平放 20×7.2 mm 扁鋼的 12.65 倍，相同外緣彎曲應力下彎矩比約 4.6。附截面慣性矩與撓度算式。","image":["https://speesso.com/assets/notes/square-tube-stiffness-01.jpg","https://speesso.com/assets/notes/square-tube-stiffness-04.jpg","https://speesso.com/assets/notes/square-tube-stiffness-06.jpg"],"datePublished":"2026-12-31","dateModified":"2026-12-31","author":{"@type":"Organization","@id":"https://speesso.com/#org","name":"速倍速科技有限公司","url":"https://speesso.com/"},"publisher":{"@id":"https://speesso.com/#org"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://speesso.com/notes/square-tube-stiffness.html"},"inLanguage":"zh-Hant","isPartOf":{"@id":"https://speesso.com/notes/#collection"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://speesso.com/"},{"@type":"ListItem","position":2,"name":"技術筆記","item":"https://speesso.com/notes/"},{"@type":"ListItem","position":3,"name":"同樣重的鋼，做成方管比平放的扁鋼硬 12 倍","item":"https://speesso.com/notes/square-tube-stiffness.html"}]},{"@type":"FAQPage","@id":"https://speesso.com/notes/square-tube-stiffness.html#faq","mainEntity":[{"@type":"Question","name":"方管跟扁鋼，哪個比較不容易彎？","acceptedAnswer":{"@type":"Answer","text":"以本例同材同長等重、指定截面的試算，方管的抗彎剛性是平放扁鋼的 12.65 倍、立起扁鋼的 1.64 倍。擺向會直接影響結果，選料前先把擺向定下來。"}},{"@type":"Question","name":"剛性高 12 倍，可以多扛 12 倍的重量嗎？","acceptedAnswer":{"@type":"Answer","text":"不代表。本例在相同外緣彎曲應力下，方管能承受的彎矩約是平放扁鋼的 4.6 倍。"}},{"@type":"Question","name":"市售方管可以直接用這組數字嗎？","acceptedAnswer":{"@type":"Answer","text":"不行。這組試算限於小撓度的理想截面；市售方管要查型錄上的截面數據，還要另查薄壁局部挫屈與接頭。"}}]}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FY1YP67T1N"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-FY1YP67T1N');
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'',m=h.indexOf('line.me')>=0?'line':(h.indexOf('mailto:')===0?'email':'');if(m)gtag('event','contact_click',{method:m,link_text:(a.textContent||'').trim().slice(0,40)});});
+</script>
+</head>
+<body>
+
+<header>
+  <nav class="wrap nav" aria-label="主選單">
+    <a class="logo" href="../">SPEESSO</a>
+    <div class="nav-links">
+      <a class="nav-hide-sm" href="../#story">我們的產品</a>
+      <a class="nav-hide-sm" href="../services.html">服務項目</a>
+      <a class="nav-hide-sm" href="../partners.html">合作試行</a>
+      <a class="nav-hide-sm" href="../flownest.html">FlowNest</a>
+      <a class="nav-notes" href="../notes/" aria-current="page">技術筆記</a>
+      <a class="btn btn-ink" href="#apply">聯絡我們</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+  <nav class="wrap crumbs" aria-label="麵包屑"><ol><li><a href="../">首頁</a></li><li><a href="./">技術筆記</a></li><li><span aria-current="page">同樣重的鋼，做成方管比平放的扁鋼硬 12 倍</span></li></ol></nav>
+  <article class="wrap note">
+    <p class="eyebrow">TECH NOTES · 技術筆記</p>
+    <h1><span class="kw">同樣重的鋼，<wbr>做成方管<wbr>比平放的扁鋼<wbr>硬 12 倍</span></h1>
+    <p class="meta">速倍速科技 · <time datetime="2026-12-31">2026-12-31</time></p>
+    <p class="answer">同材、同長、同重量時，外側 20×20 mm、壁厚 2 mm 的方管，抗彎剛性是寬面朝上平放的 20×7.2 mm 扁鋼的 12.65 倍；但這不代表能扛 12 倍的重量。</p>
+
+    <h2>有人真的靠加大管徑做出又輕又夠硬的車架嗎？</h2>
+    <figure><img src="../assets/notes/square-tube-stiffness-01.jpg" alt="同重量的平放扁鋼與方管各吊一個重物，扁鋼明顯下彎" width="720" height="900" fetchpriority="high"><figcaption>同重量的平放扁鋼與方管各吊一個重物，扁鋼明顯下彎</figcaption></figure>
+    <p>1974 年，MIT 一位機械系學生做畢業專題，想把腳踏車做得夠輕，踩下去時車架又要有足夠的剛性。他把鋁管的管徑加大、管壁做薄。完工後，裝上公路用車輪的整車約 5.6 公斤。參與者後來在研討會論文裡記下，成車的剛性與一般短程競速場地車相當。</p>
+
+    <h2>層架往下彎，換料前要先看什麼？</h2>
+    <p>如果層架的橫梁上放個重物就看得出來下垂，換料之前，先看架上的東西往哪個方向壓：扁鋼是寬面朝上，還是窄面朝上。這會直接影響你有沒有必要換方管。</p>
+
+    <h2>為什麼材料離中性軸越遠，越不容易彎？</h2>
+    <p>橫梁往下彎時，截面靠中間的材料伸縮較少，離中性軸越遠，對抗彎的貢獻越大。矩形的高度在公式裡是三次方。就算鋼材用量一樣，截面長得不同、擺的方向不同，梁彎下去的幅度也會變。</p>
+
+    <h2>方管跟扁鋼的抗彎剛性怎麼算？</h2>
+    <ol class="steps">
+      <li>比較條件：兩根鋼同材同長。扁鋼寬面朝上，截面 20×7.2 mm；方管外側 20×20 mm、壁厚 2 mm。</li>
+      <li>兩根截面積都是 144 mm²，所以重量相同。</li>
+      <li>截面慣性矩 I：矩形用 寬 × 高³ ÷ 12，高度沿受力方向。</li>
+      <li>扁鋼平放：I = 622.08 mm⁴。</li>
+      <li>方管：外矩形減去中間的空孔，I = 7,872 mm⁴。</li>
+      <li>同材時，方管 I ÷ 扁鋼 I：方管的抗彎剛性是平放扁鋼的 12.65 倍。</li>
+    </ol>
+    <figure><img src="../assets/notes/square-tube-stiffness-04.jpg" alt="平放扁鋼 622.08 mm⁴ 與方管 7,872 mm⁴ 的截面慣性矩比較" width="720" height="900" loading="lazy" decoding="async"><figcaption>平放扁鋼 622.08 mm⁴ 與方管 7,872 mm⁴ 的截面慣性矩比較</figcaption></figure>
+
+    <h2>末端加同樣的力，會彎多少？</h2>
+    <ol class="steps">
+      <li>假設兩根都伸出固定端 300 mm，在末端各加 20 N。</li>
+      <li>鋼的彈性模數取 200 GPa。</li>
+      <li>扁鋼（平放）約下彎 1.45 mm。</li>
+      <li>方管約下彎 0.11 mm。</li>
+    </ol>
+
+    <h2>扁鋼立起來放，差多少？</h2>
+    <p>可以拿一把直尺，讓它伸出桌邊相同長度，在末端輕按，平放和側立各試一次。</p>
+    <p>回到鋼料試算，同一根扁鋼立起來，抗彎剛性就變成平放的約 7.7 倍，這時方管是立起扁鋼的 1.64 倍。選料前，先把擺向定下來。</p>
+
+    <h2>剛性高 12 倍，就代表能多扛 12 倍重量嗎？</h2>
+    <p>不代表。12.65 倍描述這組鋼截面的抗彎剛性。若改問兩者在相同外緣彎曲應力下各能承受多少彎矩，方管約是平放扁鋼的 4.6 倍。</p>
+    <figure><img src="../assets/notes/square-tube-stiffness-06.jpg" alt="本例抗彎剛性比 12.65 與相同外緣彎曲應力下彎矩比 4.6 的長條比較" width="720" height="900" loading="lazy" decoding="async"><figcaption>本例抗彎剛性比 12.65 與相同外緣彎曲應力下彎矩比 4.6 的長條比較</figcaption></figure>
+
+    <section class="box limits">
+      <h2>適用限制</h2>
+      <ul>
+        <li>這組試算限於小撓度的理想截面。</li>
+        <li>市售方管要查型錄上的截面數據，還要另查薄壁局部挫屈與接頭。</li>
+      </ul>
+    </section>
+
+    <section class="box srcs">
+      <h2>案例與數據出處</h2>
+      <ul>
+        <li><a href="https://www.sheldonbrown.com/AluminumBikeProject.html" rel="noopener">M.I.T. Aluminum Bicycle Project 1974，第 27 屆國際自行車歷史研討會論文</a> <span class="dom">sheldonbrown.com</span></li>
+      </ul>
+    </section>
+
+    <div class="svc">
+      <p><b>需要結構分析（FEA）或機構設計協助？</b><br>服務項目包含機構設計外包、3D 建模、FEA 結構分析、CFD 流場與熱分析，可單案委託或按時數支援。</p>
+      <a class="btn btn-ink" href="../services.html">看服務項目</a>
+    </div>
+  </article>
+
+  <section class="wrap faq">
+    <h2>常見問題</h2>
+    <div class="faq-grid">
+      <div>
+        <details><summary>方管跟扁鋼，哪個比較不容易彎？</summary><p>以本例同材同長等重、指定截面的試算，方管的抗彎剛性是平放扁鋼的 12.65 倍、立起扁鋼的 1.64 倍。擺向會直接影響結果，選料前先把擺向定下來。</p></details>
+        <details><summary>剛性高 12 倍，可以多扛 12 倍的重量嗎？</summary><p>不代表。本例在相同外緣彎曲應力下，方管能承受的彎矩約是平放扁鋼的 4.6 倍。</p></details>
+      </div>
+      <div>
+        <details><summary>市售方管可以直接用這組數字嗎？</summary><p>不行。這組試算限於小撓度的理想截面；市售方管要查型錄上的截面數據，還要另查薄壁局部挫屈與接頭。</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 相關技術筆記 -->
+  <section class="wrap rel-notes">
+    <h2>其他技術筆記</h2>
+    <ul>
+        <li><a href="../notes/tolerance-stack-up.html"><b><span class="kw">每個誤差<wbr>都不到 1 mm，<wbr>三個櫃子<wbr>卻塞不進去</span></b><span>每個櫃子 ±0.6 mm、開口 ±0.8 mm，最糟加起來 2.6 mm；只留 2 mm 縫就塞不進去。</span></a></li>
+        <li><a href="../notes/12v-voltage-drop.html"><b><span class="kw">電線拉太長，<wbr>12V 的電<wbr>到設備<wbr>只剩 11.37V</span></b><span>單程 15 公尺要算來回 30 公尺。12 W 設備以 1 A 固定電流估算，AWG 18 線上掉 0.63 V，設備只拿到 11.37 V。</span></a></li>
+        <li><a href="../notes/draft-angle-pcb.html"><b><span class="kw">開口 80 mm <wbr>的塑膠盒，<wbr>75 mm 的電路板<wbr>卻放不到底</span></b><span>本例兩側各 5° 拔模，開口 80 mm、深 40 mm 的盒子底部只剩約 73.0 mm，75 mm 的板卡在半路。</span></a></li>
+    </ul>
+    <p><a href="../notes/">看全部技術筆記</a></p>
+  </section>
+
+  <!-- 洽詢 -->
+  <section class="wrap apply" id="apply">
+    <div class="apply-card">
+      <div class="apply-head">
+        <h2>合作洽詢</h2>
+        <p>加入 LINE 官方帳號或來信 <a href="mailto:austin@speesso.com">austin@speesso.com</a>，附上圖面、模型或照片，說明想解決的問題。我們會在三個工作天內回覆。</p>
+      </div>
+      <div class="sv-acts" style="justify-content:flex-start;margin-top:0">
+        <a class="btn btn-ink" href="https://line.me/R/ti/p/@speesso">加 LINE @speesso</a>
+        <a class="btn btn-line" href="mailto:austin@speesso.com">來信洽詢</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<svg class="foot-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+  <path class="w1" d="M0 40 C200 10 420 70 700 34 C980 0 1220 58 1440 22 V120 H0 Z"/>
+  <path class="edge" d="M-10 38 C200 8 420 72 700 36 C980 2 1220 60 1450 24"/>
+  <path class="w2" d="M0 66 C260 36 480 96 760 62 C1030 30 1240 86 1440 52 V120 H0 Z"/>
+  <path class="w3" d="M0 86 C230 64 500 112 800 84 C1060 60 1250 104 1440 78 V120 H0 Z"/>
+  <path class="front" d="M0 104 C280 86 520 122 820 102 C1080 86 1260 116 1440 98 V120 H0 Z"/>
+</svg>
+<footer class="footer">
+  <div class="wrap">
+    <a class="lockup" href="../" aria-label="SPEESSO 首頁">
+      <span class="s3" aria-hidden="true"><span class="s-part">S</span><span class="sup-3">3</span></span>
+      <span class="brand-text">SPEESSO</span>
+    </a>
+    <div class="info">
+      <span>速倍速科技有限公司 · 統一編號 62247268</span>
+      <a href="../services.html">機構設計與工程分析服務</a>
+      <a href="../notes/">技術筆記</a>
+      <a href="https://line.me/R/ti/p/@speesso">LINE @speesso</a>
+      <a href="mailto:austin@speesso.com">austin@speesso.com</a>
+      <a href="https://www.instagram.com/speessooo/">Instagram @speessooo</a>
+      <a href="https://www.facebook.com/profile.php?id=61586292744102">Facebook Speesso</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

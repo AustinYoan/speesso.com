@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>廚房負壓讓店門拉不開？排風與補風怎麼看｜SPEESSO</title>
+<meta name="description" content="排風比補風多，往外拉的門會變重。本例門寬 90、高 210 公分，把手離鉸鏈 80 公分，門外比門內高 20 Pa，拉門要多出約 21 N。附試算與自我檢查方法。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;900&family=Noto+Sans+TC:wght@400;700&family=DM+Serif+Display&family=IBM+Plex+Mono:wght@400;600&family=Teko:wght@300;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="canonical" href="https://speesso.com/notes/door-negative-pressure.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://speesso.com/notes/door-negative-pressure.html">
+<meta property="og:title" content="廚房負壓讓店門拉不開？排風與補風怎麼看｜SPEESSO">
+<meta property="og:description" content="排風比補風多，往外拉的門會變重。本例門寬 90、高 210 公分，把手離鉸鏈 80 公分，門外比門內高 20 Pa，拉門要多出約 21 N。附試算與自我檢查方法。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://speesso.com/notes/door-negative-pressure.html">
+<meta property="og:site_name" content="SPEESSO">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://speesso.com/assets/notes/door-negative-pressure-01.jpg">
+<meta property="og:image:width" content="720">
+<meta property="og:image:height" content="900">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-31">
+<style>
+  /* 技術筆記：沿用 site.css 的色票、字型、faq、apply；這裡只補文章版面 */
+  .crumbs { max-width: 808px; font-family: var(--mono); font-size: 13px; color: var(--ink-3); padding-top: 4px; }
+  .crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 8px; }
+  .crumbs li + li::before { content: "›"; margin-right: 8px; }
+  .crumbs a { color: var(--ink-2); }
+  .crumbs.wide { max-width: 1200px; }   /* 目錄頁：和下方 1200px 的標題區同寬，左緣對齊 */
+  .note .srcs .dom { font-family: var(--mono); font-size: 13px; color: var(--ink-3); }
+  .note { max-width: 808px; padding-bottom: 16px; }
+  .note h1 { font-family: var(--serif); font-weight: 900; font-size: clamp(28px, 5vw, 40px); line-height: 1.35; margin: 10px 0 8px; }
+  .note .meta { margin: 0; font-family: var(--mono); font-size: 13px; color: var(--ink-3); }
+  .note .answer { margin: 22px 0 8px; padding: 14px 18px; font-size: 18px; background: var(--sheet); border-left: 4px solid var(--gold); border-radius: 0 12px 12px 0; }
+  .note h2 { font-family: var(--serif); font-size: 23px; line-height: 1.45; margin: 44px 0 12px; }
+  .note p { margin: 0 0 14px; overflow-wrap: anywhere; }
+  .note ul { margin: 0 0 14px; padding-left: 1.3em; }
+  .note ul li + li { margin-top: 6px; }
+  .note ol.steps { counter-reset: s; list-style: none; margin: 8px 0 16px; padding: 14px 18px; border: 1.5px dashed var(--line); border-radius: 14px; background: #fff8; }
+  .note ol.steps li { counter-increment: s; position: relative; padding: 6px 0 6px 2.2em; font-variant-numeric: tabular-nums; }
+  .note ol.steps li + li { border-top: 1px dashed rgba(47, 58, 74, 0.25); }
+  .note ol.steps li::before { content: counter(s); position: absolute; left: 0; top: 7px; width: 1.6em; height: 1.6em; border-radius: 50%; background: var(--ink); color: var(--paper); font-family: var(--mono); font-size: 13px; line-height: 1.6em; text-align: center; }
+  .note .fine { font-size: 14px; color: var(--ink-3); }
+  .note figure { margin: 22px auto; max-width: 440px; }
+  .note figure img { width: 100%; height: auto; border: 1.5px solid var(--line); border-radius: 14px; }
+  .note figcaption { margin-top: 6px; font-size: 13px; color: var(--ink-3); text-align: center; }
+  .note .box { margin-top: 40px; padding: 4px 22px 10px; border: 1.5px solid var(--line); border-radius: 14px; }
+  .note .box h2 { margin-top: 18px; font-size: 20px; }
+  .note .srcs li { overflow-wrap: anywhere; }
+  .note .svc { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 28px; padding: 18px 22px; background: var(--latte); border-radius: 14px; }
+  .note .svc p { margin: 0; flex: 1 1 260px; }
+  .note .svc .btn { margin: 0; }
+  .nlist { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+  .note .nlist { padding: 0; }   /* 蓋掉 .note ul 的左內距，卡片左緣和標題對齊 */
+  .note .nlist li + li { margin-top: 0; }
+  .nlist a { display: flex; gap: 14px; height: 100%; padding: 14px; border: 1.5px solid var(--line); border-radius: 16px; text-decoration: none; background: #fff8; }
+  .nlist img { flex: 0 0 96px; width: 96px; height: 120px; object-fit: cover; border-radius: 10px; }
+  .nlist b { display: block; font-family: var(--serif); font-size: 18px; line-height: 1.45; }
+  .nlist span { display: block; margin-top: 6px; font-size: 14px; color: var(--ink-2); }
+  .sv-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
+  .sv-acts .btn { margin: 0; }
+</style>
+<style>
+  /* 相關技術筆記（服務頁底部、文章頁底部共用） */
+  .rel-notes { padding-top: 24px; padding-bottom: 8px; }
+  .rel-notes h2 { font-family: var(--serif); font-size: 24px; margin: 0 0 14px; }
+  .rel-notes ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .rel-notes li a { display: block; height: 100%; padding: 16px 18px; border: 1.5px solid var(--line); border-radius: 14px; text-decoration: none; background: #fff8; }
+  .rel-notes li b { display: block; font-family: var(--serif); font-size: 17px; line-height: 1.5; }
+  .rel-notes li span { display: block; margin-top: 6px; font-size: 14px; color: var(--ink-2); }
+  .rel-notes p { margin: 14px 0 0; }
+  .kw { word-break: keep-all; overflow-wrap: anywhere; }   /* 標題只在片語之間（<wbr>）換行 */
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://speesso.com/#org","name":"速倍速科技有限公司","alternateName":["SPEESSO","Speesso"],"url":"https://speesso.com/","email":"austin@speesso.com","taxID":"62247268","address":{"@type":"PostalAddress","addressCountry":"TW"},"sameAs":["https://www.instagram.com/speessooo/","https://www.facebook.com/profile.php?id=61586292744102","https://line.me/R/ti/p/@speesso"],"knowsAbout":["產品設計開發","工程顧問","外包工程師","機構設計外包","機構設計","電子控制","原型開發","CAD","CAE","FEA","CFD","熱分析","SOLIDWORKS Simulation","SOLIDWORKS Flow Simulation"]},{"@type":"Article","@id":"https://speesso.com/notes/door-negative-pressure.html#article","headline":"廚房關了一台補風機，店門重到要兩隻手才拉得開","description":"排風比補風多，往外拉的門會變重。本例門寬 90、高 210 公分，把手離鉸鏈 80 公分，門外比門內高 20 Pa，拉門要多出約 21 N。附試算與自我檢查方法。","image":["https://speesso.com/assets/notes/door-negative-pressure-01.jpg","https://speesso.com/assets/notes/door-negative-pressure-04.jpg","https://speesso.com/assets/notes/door-negative-pressure-05.jpg"],"datePublished":"2026-12-31","dateModified":"2026-12-31","author":{"@type":"Organization","@id":"https://speesso.com/#org","name":"速倍速科技有限公司","url":"https://speesso.com/"},"publisher":{"@id":"https://speesso.com/#org"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://speesso.com/notes/door-negative-pressure.html"},"inLanguage":"zh-Hant","isPartOf":{"@id":"https://speesso.com/notes/#collection"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://speesso.com/"},{"@type":"ListItem","position":2,"name":"技術筆記","item":"https://speesso.com/notes/"},{"@type":"ListItem","position":3,"name":"廚房關了一台補風機，店門重到要兩隻手才拉得開","item":"https://speesso.com/notes/door-negative-pressure.html"}]},{"@type":"FAQPage","@id":"https://speesso.com/notes/door-negative-pressure.html#faq","mainEntity":[{"@type":"Question","name":"開了排風門變重，就一定是負壓嗎？","acceptedAnswer":{"@type":"Answer","text":"開了排風明顯變重，才比較像排風造成；排風開著時打開一扇窗，門馬上變輕，就更確定。兩次一樣重，先查閉門器是不是太緊、門有沒有歪。"}},{"@type":"Question","name":"這個算法可以拿來算要補多少風嗎？","acceptedAnswer":{"@type":"Answer","text":"不行。這個試算只在門快關上、剛拉開那一下準，只適用往外開的門，也不能拿來算要補多少風。"}},{"@type":"Question","name":"只有咖啡機的小店也會這樣嗎？","acceptedAnswer":{"@type":"Answer","text":"只有咖啡機、沒有大排風的小店通常不會。排風很大、門窗又關得很密的店，例如熱炒、油炸，比較容易遇到。"}}]}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FY1YP67T1N"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-FY1YP67T1N');
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'',m=h.indexOf('line.me')>=0?'line':(h.indexOf('mailto:')===0?'email':'');if(m)gtag('event','contact_click',{method:m,link_text:(a.textContent||'').trim().slice(0,40)});});
+</script>
+</head>
+<body>
+
+<header>
+  <nav class="wrap nav" aria-label="主選單">
+    <a class="logo" href="../">SPEESSO</a>
+    <div class="nav-links">
+      <a class="nav-hide-sm" href="../#story">我們的產品</a>
+      <a class="nav-hide-sm" href="../services.html">服務項目</a>
+      <a class="nav-hide-sm" href="../partners.html">合作試行</a>
+      <a class="nav-hide-sm" href="../flownest.html">FlowNest</a>
+      <a class="nav-notes" href="../notes/" aria-current="page">技術筆記</a>
+      <a class="btn btn-ink" href="#apply">聯絡我們</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+  <nav class="wrap crumbs" aria-label="麵包屑"><ol><li><a href="../">首頁</a></li><li><a href="./">技術筆記</a></li><li><span aria-current="page">廚房關了一台補風機，店門重到要兩隻手才拉得開</span></li></ol></nav>
+  <article class="wrap note">
+    <p class="eyebrow">TECH NOTES · 技術筆記</p>
+    <h1><span class="kw">廚房關了<wbr>一台補風機，<wbr>店門重到<wbr>要兩隻手<wbr>才拉得開</span></h1>
+    <p class="meta">速倍速科技 · <time datetime="2026-12-31">2026-12-31</time></p>
+    <p class="answer">會。排風比補風多時，店裡的氣壓比門外低，外面的空氣把門往店裡壓；拿一扇寬 90 公分、高 210 公分、把手離鉸鏈 80 公分的店門試算，門外只比門內高 20 Pa，拉門就要多出約 21 N，相當於提起約 2.2 公斤重物的力。</p>
+
+    <h2>真的有店因為關掉補風機，門重到要兩隻手拉嗎？</h2>
+    <figure><img src="../assets/notes/door-negative-pressure-01.jpg" alt="傾斜的小店示意圖，一條繩子拉著被壓住的店門" width="720" height="900" fetchpriority="high"><figcaption>傾斜的小店示意圖，一條繩子拉著被壓住的店門</figcaption></figure>
+    <p>美國俄亥俄州托雷多有一家開業不到一年的雞翅餐廳。一位做通風設備的區域經理去拜訪，進門時發現玻璃大門異常沉重，得用兩隻手拉。等店經理時，他看到一位像是要上門的客人拉了一下門就走了，他猜對方以為店沒開。</p>
+    <p>原來是廚房同事嫌冷，把補風機關了，抽出去的風比補進來的多出約每小時 4,200 立方公尺，門被壓住，油煙還倒灌到用餐區。後來換了新的補風機才解決。</p>
+
+    <h2>為什麼排風比補風多，門就難拉？</h2>
+    <p>抽油煙機一直把店裡的空氣往外抽，補進來的風不夠，店裡的氣壓就比外面低，外面的空氣把門往店裡壓。門如果是往外拉的，客人就得跟這股力氣拔河。</p>
+
+    <h2>門外比門內高 20 Pa，拉門要多用多少力？</h2>
+    <ol class="steps">
+      <li>條件：門寬 0.9 m、高 2.1 m，把手離鉸鏈 0.8 m，門外比門內高 20 Pa。</li>
+      <li>壓在門上的力：20 Pa ×（0.9 m × 2.1 m）= 37.8 N，約 38 N。</li>
+      <li>這股力等於壓在門寬中間，離鉸鏈 0.45 m。</li>
+      <li>換到把手：37.8 N × 0.45 m ÷ 0.8 m ≈ 21 N，相當於提起約 2.2 公斤重物的力。</li>
+      <li>把手若裝在離鉸鏈 0.3 m 的地方：37.8 N × 0.45 m ÷ 0.3 m ≈ 57 N，相當於提起約 5.8 公斤重物的力。</li>
+    </ol>
+    <figure><img src="../assets/notes/door-negative-pressure-04.jpg" alt="店門受力示意：20 Pa 壓差在門上形成約 38 N，換到把手約 21 N" width="720" height="900" loading="lazy" decoding="async"><figcaption>店門受力示意：20 Pa 壓差在門上形成約 38 N，換到把手約 21 N</figcaption></figure>
+    <p class="fine">這是算出來的，不是在店裡量的。距離都從鉸鏈量起。</p>
+
+    <h2>店門很難拉，是閉門器問題還是室內負壓？</h2>
+    <p>先把其他門窗關好，關掉排風拉一次門，再打開排風拉一次。</p>
+    <ul>
+      <li>開了排風明顯變重，才比較像排風造成。</li>
+      <li>排風開著時打開一扇窗，門馬上變輕，就更確定。</li>
+      <li>兩次一樣重，先查閉門器是不是太緊、門有沒有歪。</li>
+    </ul>
+    <figure><img src="../assets/notes/door-negative-pressure-05.jpg" alt="關排風與開排風各拉一次門的比較示意" width="720" height="900" loading="lazy" decoding="async"><figcaption>關排風與開排風各拉一次門的比較示意</figcaption></figure>
+    <p>這個方法只能判斷有沒有，量不出多少。想要數字，就用行李秤量拉力、差壓計量「門外減門內」的壓差，開、關排風各量一次，把壓差的差值代入上面的算法，和拉力的差值比較。</p>
+
+    <h2>哪種店容易遇到？</h2>
+    <p>排風很大、門窗又關得很密的店，例如熱炒、油炸。只有咖啡機、沒有大排風的小店通常不會。冬天留意有沒有人把補風關掉。缺風時燃氣熱水器的廢氣也可能倒灌，可以順便看一下。</p>
+
+    <section class="box limits">
+      <h2>適用限制</h2>
+      <ul>
+        <li>這個試算只在門快關上、剛拉開那一下準，只適用往外開的門，也不能拿來算要補多少風。</li>
+      </ul>
+    </section>
+
+    <section class="box srcs">
+      <h2>案例與數據出處</h2>
+      <ul>
+        <li><a href="https://www.fermag.com/articles/6382-back-story-short-circuit-short-sighted/" rel="noopener">Foodservice Equipment Reports，2015-11-01，Back Story: Short Circuit? Short-Sighted.</a> <span class="dom">fermag.com</span></li>
+      </ul>
+    </section>
+
+    <div class="svc">
+      <p><b>需要流場分析（CFD）或機構設計協助？</b><br>服務項目包含機構設計外包、3D 建模、FEA 結構分析、CFD 流場與熱分析，可單案委託或按時數支援。</p>
+      <a class="btn btn-ink" href="../services.html">看服務項目</a>
+    </div>
+  </article>
+
+  <section class="wrap faq">
+    <h2>常見問題</h2>
+    <div class="faq-grid">
+      <div>
+        <details><summary>開了排風門變重，就一定是負壓嗎？</summary><p>開了排風明顯變重，才比較像排風造成；排風開著時打開一扇窗，門馬上變輕，就更確定。兩次一樣重，先查閉門器是不是太緊、門有沒有歪。</p></details>
+        <details><summary>這個算法可以拿來算要補多少風嗎？</summary><p>不行。這個試算只在門快關上、剛拉開那一下準，只適用往外開的門，也不能拿來算要補多少風。</p></details>
+      </div>
+      <div>
+        <details><summary>只有咖啡機的小店也會這樣嗎？</summary><p>只有咖啡機、沒有大排風的小店通常不會。排風很大、門窗又關得很密的店，例如熱炒、油炸，比較容易遇到。</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 相關技術筆記 -->
+  <section class="wrap rel-notes">
+    <h2>其他技術筆記</h2>
+    <ul>
+        <li><a href="../notes/square-tube-stiffness.html"><b><span class="kw">同樣重的鋼，<wbr>做成方管<wbr>比平放的扁鋼<wbr>硬 12 倍</span></b><span>本例同材同長等重、指定截面，方管的抗彎剛性約為平放扁鋼的 12.65 倍；相同外緣彎曲應力下，彎矩比約 4.6。</span></a></li>
+        <li><a href="../notes/tolerance-stack-up.html"><b><span class="kw">每個誤差<wbr>都不到 1 mm，<wbr>三個櫃子<wbr>卻塞不進去</span></b><span>每個櫃子 ±0.6 mm、開口 ±0.8 mm，最糟加起來 2.6 mm；只留 2 mm 縫就塞不進去。</span></a></li>
+        <li><a href="../notes/12v-voltage-drop.html"><b><span class="kw">電線拉太長，<wbr>12V 的電<wbr>到設備<wbr>只剩 11.37V</span></b><span>單程 15 公尺要算來回 30 公尺。12 W 設備以 1 A 固定電流估算，AWG 18 線上掉 0.63 V，設備只拿到 11.37 V。</span></a></li>
+    </ul>
+    <p><a href="../notes/">看全部技術筆記</a></p>
+  </section>
+
+  <!-- 洽詢 -->
+  <section class="wrap apply" id="apply">
+    <div class="apply-card">
+      <div class="apply-head">
+        <h2>合作洽詢</h2>
+        <p>加入 LINE 官方帳號或來信 <a href="mailto:austin@speesso.com">austin@speesso.com</a>，附上圖面、模型或照片，說明想解決的問題。我們會在三個工作天內回覆。</p>
+      </div>
+      <div class="sv-acts" style="justify-content:flex-start;margin-top:0">
+        <a class="btn btn-ink" href="https://line.me/R/ti/p/@speesso">加 LINE @speesso</a>
+        <a class="btn btn-line" href="mailto:austin@speesso.com">來信洽詢</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<svg class="foot-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+  <path class="w1" d="M0 40 C200 10 420 70 700 34 C980 0 1220 58 1440 22 V120 H0 Z"/>
+  <path class="edge" d="M-10 38 C200 8 420 72 700 36 C980 2 1220 60 1450 24"/>
+  <path class="w2" d="M0 66 C260 36 480 96 760 62 C1030 30 1240 86 1440 52 V120 H0 Z"/>
+  <path class="w3" d="M0 86 C230 64 500 112 800 84 C1060 60 1250 104 1440 78 V120 H0 Z"/>
+  <path class="front" d="M0 104 C280 86 520 122 820 102 C1080 86 1260 116 1440 98 V120 H0 Z"/>
+</svg>
+<footer class="footer">
+  <div class="wrap">
+    <a class="lockup" href="../" aria-label="SPEESSO 首頁">
+      <span class="s3" aria-hidden="true"><span class="s-part">S</span><span class="sup-3">3</span></span>
+      <span class="brand-text">SPEESSO</span>
+    </a>
+    <div class="info">
+      <span>速倍速科技有限公司 · 統一編號 62247268</span>
+      <a href="../services.html">機構設計與工程分析服務</a>
+      <a href="../notes/">技術筆記</a>
+      <a href="https://line.me/R/ti/p/@speesso">LINE @speesso</a>
+      <a href="mailto:austin@speesso.com">austin@speesso.com</a>
+      <a href="https://www.instagram.com/speessooo/">Instagram @speessooo</a>
+      <a href="https://www.facebook.com/profile.php?id=61586292744102">Facebook Speesso</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

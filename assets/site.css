@@ -325,3 +325,13 @@ details p { margin: 0 0 18px; color: var(--ink-2); }
 .foot-wave .front { fill: var(--wave-4, var(--speesso-forest)); }
 .foot-wave .edge { fill: none; stroke: var(--wave-edge, var(--ink)); stroke-width: 1.6; stroke-linecap: round; opacity: .55; vector-effect: non-scaling-stroke; }
 .foot-wave + .footer .wrap { padding-top: 28px; }
+
+/* N43：手機導覽列保留「技術筆記」（nav-notes 不受 860px 以下收起文字連結的規則影響） */
+/* 375px 實測：logo 145 + 技術筆記 + EN + 主按鈕原本需 358px，可用 327px；收緊間距與字級後約 318px */
+@media (max-width: 480px) {
+  .nav { gap: 4px; }
+  .nav-links { gap: 0; }
+  .nav-links a.nav-notes { font-size: 14px; padding-left: 4px; padding-right: 4px; }
+  .nav-links a.lang { padding-left: 4px; padding-right: 4px; }
+  .nav-links a.btn-ink { font-size: 14px; padding: 10px 12px; margin-left: 2px; }
+}

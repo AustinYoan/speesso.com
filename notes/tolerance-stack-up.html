@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>公差累積怎麼算？三個櫃子為什麼塞不進去｜SPEESSO</title>
+<meta name="description" content="每個櫃子 ±0.6 mm、開口 ±0.8 mm，最壞情況加起來吃掉 2.6 mm，只留 2 mm 縫就塞不進去。附最壞情況法與統計法的比較，以及下單前的檢查方法。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@500;900&family=Noto+Sans+TC:wght@400;700&family=DM+Serif+Display&family=IBM+Plex+Mono:wght@400;600&family=Teko:wght@300;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="canonical" href="https://speesso.com/notes/tolerance-stack-up.html">
+<link rel="alternate" hreflang="zh-Hant" href="https://speesso.com/notes/tolerance-stack-up.html">
+<meta property="og:title" content="公差累積怎麼算？三個櫃子為什麼塞不進去｜SPEESSO">
+<meta property="og:description" content="每個櫃子 ±0.6 mm、開口 ±0.8 mm，最壞情況加起來吃掉 2.6 mm，只留 2 mm 縫就塞不進去。附最壞情況法與統計法的比較，以及下單前的檢查方法。">
+<meta property="og:type" content="article">
+<meta property="og:url" content="https://speesso.com/notes/tolerance-stack-up.html">
+<meta property="og:site_name" content="SPEESSO">
+<meta property="og:locale" content="zh_TW">
+<meta property="og:image" content="https://speesso.com/assets/notes/tolerance-stack-up-01.jpg">
+<meta property="og:image:width" content="720">
+<meta property="og:image:height" content="900">
+<meta name="twitter:card" content="summary_large_image">
+<meta property="article:published_time" content="2026-12-31">
+<style>
+  /* 技術筆記：沿用 site.css 的色票、字型、faq、apply；這裡只補文章版面 */
+  .crumbs { max-width: 808px; font-family: var(--mono); font-size: 13px; color: var(--ink-3); padding-top: 4px; }
+  .crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 4px 8px; }
+  .crumbs li + li::before { content: "›"; margin-right: 8px; }
+  .crumbs a { color: var(--ink-2); }
+  .crumbs.wide { max-width: 1200px; }   /* 目錄頁：和下方 1200px 的標題區同寬，左緣對齊 */
+  .note .srcs .dom { font-family: var(--mono); font-size: 13px; color: var(--ink-3); }
+  .note { max-width: 808px; padding-bottom: 16px; }
+  .note h1 { font-family: var(--serif); font-weight: 900; font-size: clamp(28px, 5vw, 40px); line-height: 1.35; margin: 10px 0 8px; }
+  .note .meta { margin: 0; font-family: var(--mono); font-size: 13px; color: var(--ink-3); }
+  .note .answer { margin: 22px 0 8px; padding: 14px 18px; font-size: 18px; background: var(--sheet); border-left: 4px solid var(--gold); border-radius: 0 12px 12px 0; }
+  .note h2 { font-family: var(--serif); font-size: 23px; line-height: 1.45; margin: 44px 0 12px; }
+  .note p { margin: 0 0 14px; overflow-wrap: anywhere; }
+  .note ul { margin: 0 0 14px; padding-left: 1.3em; }
+  .note ul li + li { margin-top: 6px; }
+  .note ol.steps { counter-reset: s; list-style: none; margin: 8px 0 16px; padding: 14px 18px; border: 1.5px dashed var(--line); border-radius: 14px; background: #fff8; }
+  .note ol.steps li { counter-increment: s; position: relative; padding: 6px 0 6px 2.2em; font-variant-numeric: tabular-nums; }
+  .note ol.steps li + li { border-top: 1px dashed rgba(47, 58, 74, 0.25); }
+  .note ol.steps li::before { content: counter(s); position: absolute; left: 0; top: 7px; width: 1.6em; height: 1.6em; border-radius: 50%; background: var(--ink); color: var(--paper); font-family: var(--mono); font-size: 13px; line-height: 1.6em; text-align: center; }
+  .note .fine { font-size: 14px; color: var(--ink-3); }
+  .note figure { margin: 22px auto; max-width: 440px; }
+  .note figure img { width: 100%; height: auto; border: 1.5px solid var(--line); border-radius: 14px; }
+  .note figcaption { margin-top: 6px; font-size: 13px; color: var(--ink-3); text-align: center; }
+  .note .box { margin-top: 40px; padding: 4px 22px 10px; border: 1.5px solid var(--line); border-radius: 14px; }
+  .note .box h2 { margin-top: 18px; font-size: 20px; }
+  .note .srcs li { overflow-wrap: anywhere; }
+  .note .svc { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 18px; margin-top: 28px; padding: 18px 22px; background: var(--latte); border-radius: 14px; }
+  .note .svc p { margin: 0; flex: 1 1 260px; }
+  .note .svc .btn { margin: 0; }
+  .nlist { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 20px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); }
+  .note .nlist { padding: 0; }   /* 蓋掉 .note ul 的左內距，卡片左緣和標題對齊 */
+  .note .nlist li + li { margin-top: 0; }
+  .nlist a { display: flex; gap: 14px; height: 100%; padding: 14px; border: 1.5px solid var(--line); border-radius: 16px; text-decoration: none; background: #fff8; }
+  .nlist img { flex: 0 0 96px; width: 96px; height: 120px; object-fit: cover; border-radius: 10px; }
+  .nlist b { display: block; font-family: var(--serif); font-size: 18px; line-height: 1.45; }
+  .nlist span { display: block; margin-top: 6px; font-size: 14px; color: var(--ink-2); }
+  .sv-acts { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 28px; }
+  .sv-acts .btn { margin: 0; }
+</style>
+<style>
+  /* 相關技術筆記（服務頁底部、文章頁底部共用） */
+  .rel-notes { padding-top: 24px; padding-bottom: 8px; }
+  .rel-notes h2 { font-family: var(--serif); font-size: 24px; margin: 0 0 14px; }
+  .rel-notes ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
+  .rel-notes li a { display: block; height: 100%; padding: 16px 18px; border: 1.5px solid var(--line); border-radius: 14px; text-decoration: none; background: #fff8; }
+  .rel-notes li b { display: block; font-family: var(--serif); font-size: 17px; line-height: 1.5; }
+  .rel-notes li span { display: block; margin-top: 6px; font-size: 14px; color: var(--ink-2); }
+  .rel-notes p { margin: 14px 0 0; }
+  .kw { word-break: keep-all; overflow-wrap: anywhere; }   /* 標題只在片語之間（<wbr>）換行 */
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://speesso.com/#org","name":"速倍速科技有限公司","alternateName":["SPEESSO","Speesso"],"url":"https://speesso.com/","email":"austin@speesso.com","taxID":"62247268","address":{"@type":"PostalAddress","addressCountry":"TW"},"sameAs":["https://www.instagram.com/speessooo/","https://www.facebook.com/profile.php?id=61586292744102","https://line.me/R/ti/p/@speesso"],"knowsAbout":["產品設計開發","工程顧問","外包工程師","機構設計外包","機構設計","電子控制","原型開發","CAD","CAE","FEA","CFD","熱分析","SOLIDWORKS Simulation","SOLIDWORKS Flow Simulation"]},{"@type":"Article","@id":"https://speesso.com/notes/tolerance-stack-up.html#article","headline":"每個誤差都不到 1 mm，三個櫃子卻塞不進去","description":"每個櫃子 ±0.6 mm、開口 ±0.8 mm，最壞情況加起來吃掉 2.6 mm，只留 2 mm 縫就塞不進去。附最壞情況法與統計法的比較，以及下單前的檢查方法。","image":["https://speesso.com/assets/notes/tolerance-stack-up-01.jpg","https://speesso.com/assets/notes/tolerance-stack-up-04.jpg","https://speesso.com/assets/notes/tolerance-stack-up-06.jpg"],"datePublished":"2026-12-31","dateModified":"2026-12-31","author":{"@type":"Organization","@id":"https://speesso.com/#org","name":"速倍速科技有限公司","url":"https://speesso.com/"},"publisher":{"@id":"https://speesso.com/#org"},"mainEntityOfPage":{"@type":"WebPage","@id":"https://speesso.com/notes/tolerance-stack-up.html"},"inLanguage":"zh-Hant","isPartOf":{"@id":"https://speesso.com/notes/#collection"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"首頁","item":"https://speesso.com/"},{"@type":"ListItem","position":2,"name":"技術筆記","item":"https://speesso.com/notes/"},{"@type":"ListItem","position":3,"name":"每個誤差都不到 1 mm，三個櫃子卻塞不進去","item":"https://speesso.com/notes/tolerance-stack-up.html"}]},{"@type":"FAQPage","@id":"https://speesso.com/notes/tolerance-stack-up.html#faq","mainEntity":[{"@type":"Question","name":"為什麼同一批做的櫃子，不能用統計法省縫？","acceptedAnswer":{"@type":"Answer","text":"同一台機器、同一次調機做出來的櫃子，誤差常常一起往同一邊偏。以置中常態、公差當三個標準差估算，假設三個櫃子完全同向、牆面開口誤差和櫃子無關，塞不進去的機率從約 42 萬分之一變成約 863 分之一，高了約 487 倍。"}},{"@type":"Question","name":"算出 2.6 mm，縫就留 2.6 mm 可以嗎？","acceptedAnswer":{"@type":"Answer","text":"不夠。2.6 mm 只是剛好擠得進去的零間隙邊界，不是該留的縫；安裝要的間隙要另外再加，多少看施工方式。"}},{"@type":"Question","name":"牆面開口要怎麼量？","acceptedAnswer":{"@type":"Answer","text":"上、中、下各量一次，取最窄的。"}}]}]}</script>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-FY1YP67T1N"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}
+gtag('js',new Date());gtag('config','G-FY1YP67T1N');
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;var h=a.getAttribute('href')||'',m=h.indexOf('line.me')>=0?'line':(h.indexOf('mailto:')===0?'email':'');if(m)gtag('event','contact_click',{method:m,link_text:(a.textContent||'').trim().slice(0,40)});});
+</script>
+</head>
+<body>
+
+<header>
+  <nav class="wrap nav" aria-label="主選單">
+    <a class="logo" href="../">SPEESSO</a>
+    <div class="nav-links">
+      <a class="nav-hide-sm" href="../#story">我們的產品</a>
+      <a class="nav-hide-sm" href="../services.html">服務項目</a>
+      <a class="nav-hide-sm" href="../partners.html">合作試行</a>
+      <a class="nav-hide-sm" href="../flownest.html">FlowNest</a>
+      <a class="nav-notes" href="../notes/" aria-current="page">技術筆記</a>
+      <a class="btn btn-ink" href="#apply">聯絡我們</a>
+    </div>
+  </nav>
+</header>
+
+<main>
+
+  <nav class="wrap crumbs" aria-label="麵包屑"><ol><li><a href="../">首頁</a></li><li><a href="./">技術筆記</a></li><li><span aria-current="page">每個誤差都不到 1 mm，三個櫃子卻塞不進去</span></li></ol></nav>
+  <article class="wrap note">
+    <p class="eyebrow">TECH NOTES · 技術筆記</p>
+    <h1><span class="kw">每個誤差<wbr>都不到 1 mm，<wbr>三個櫃子<wbr>卻塞不進去</span></h1>
+    <p class="meta">速倍速科技 · <time datetime="2026-12-31">2026-12-31</time></p>
+    <p class="answer">因為誤差會排隊相加。三個並排的櫃子每個寬度公差 ±0.6 mm、牆面開口公差 ±0.8 mm，最糟時加起來是 2.6 mm；如果只留 2 mm 的縫，最糟會差 0.6 mm 塞不進去。</p>
+
+    <h2>真的有人最後一個櫃子塞不進去嗎？</h2>
+    <figure><img src="../assets/notes/tolerance-stack-up-01.jpg" alt="三個打勾的櫃子並排，最後一個櫃子塞不進牆面開口" width="720" height="900" fetchpriority="high"><figcaption>三個打勾的櫃子並排，最後一個櫃子塞不進牆面開口</figcaption></figure>
+    <p>有網友在論壇求助：整修廚房，最後一個 36 吋（約 91 公分）的櫃子塞不進去，開口窄了 3/8 吋，約 9.5 mm。櫃子廠商和承包商互相怪對方沒核對尺寸，承包商建議改成 33 吋的櫃子，兩邊補填縫條。</p>
+    <p>這一家的原因是現場量測落差，不是公差累加。但就算每個尺寸都量對、每一件都在公差內，還是可能塞不下。</p>
+
+    <h2>每個零件都合格，為什麼組起來會塞不進去？</h2>
+    <p>因為誤差會排隊相加。試算三個並排的櫃子，每個寬度公差 ±0.6 mm，牆面開口公差 ±0.8 mm。</p>
+    <ol class="steps">
+      <li>三個櫃子都做到最寬：各多 0.6 mm，共多 1.8 mm。</li>
+      <li>開口剛好做到最窄：再少 0.8 mm。</li>
+      <li>加起來：1.8 + 0.8 = 2.6 mm。</li>
+      <li>只留 2 mm 的縫：2.0 − 2.6 = −0.6 mm，最糟會差 0.6 mm 塞不進去。</li>
+    </ol>
+    <figure><img src="../assets/notes/tolerance-stack-up-04.jpg" alt="三個櫃子各多 0.6 mm、開口再縮 0.8 mm，2 mm 縫最糟還差 0.6 mm" width="720" height="900" loading="lazy" decoding="async"><figcaption>三個櫃子各多 0.6 mm、開口再縮 0.8 mm，2 mm 縫最糟還差 0.6 mm</figcaption></figure>
+    <p class="fine">這些公差是示範值，不是哪一款櫃子的規格。</p>
+
+    <h2>最壞情況法跟統計法，差在哪？</h2>
+    <p>有人會說，哪有這麼剛好全偏同一邊。用統計算，假設置中常態分布，並把公差當成三個標準差、每一件互不相關，2 mm 縫塞不進去的機率約 42 萬分之一。</p>
+    <p>可是同一台機器、同一次調機做出來的櫃子，誤差常常一起往同一邊偏。假設三個櫃子完全同向，牆面開口的誤差仍和櫃子無關，其他假設不變（置中常態、公差當三個標準差），機率變成約 863 分之一，高了約 487 倍。所以同一批做的東西，不要拿統計法來省縫。</p>
+    <figure><img src="../assets/notes/tolerance-stack-up-06.jpg" alt="統計模型下的機率比較（置中常態、公差當三個標準差、開口誤差與櫃子無關）：每件互不相關約 42 萬分之一，三個櫃子完全同向約 863 分之一" width="720" height="900" loading="lazy" decoding="async"><figcaption>統計模型下的機率比較（置中常態、公差當三個標準差、開口誤差與櫃子無關）：每件互不相關約 42 萬分之一，三個櫃子完全同向約 863 分之一</figcaption></figure>
+
+    <h2>下單前，縫要怎麼留？</h2>
+    <ul>
+      <li>把每個櫃子的寬度公差和開口公差列成一串，先用最壞情況相加。</li>
+      <li>算出來的 2.6 mm 只是剛好擠得進去的零間隙邊界，不是該留的縫；安裝要的間隙要另外再加，多少看施工方式，本文不給數字。</li>
+      <li>要用填縫板，就先把櫃體總寬縮小，留出一段可以現場裁切的寬度，讓最後一格可以調。</li>
+      <li>量開口時，上、中、下各量一次，取最窄的。</li>
+    </ul>
+
+    <section class="box limits">
+      <h2>適用限制</h2>
+      <ul>
+        <li>這個試算只看一條水平方向的尺寸，不含地板高低、牆面不垂直、熱脹和門縫外觀。</li>
+        <li>機率是統計模型，相關程度是假設，不是量測。</li>
+      </ul>
+    </section>
+
+    <section class="box srcs">
+      <h2>案例與數據出處</h2>
+      <ul>
+        <li><a href="https://www.houzz.com/discussions/5350097/last-piece-of-cabinet-would-not-fit-opening-3-8-inch-too-narrow" rel="noopener">Houzz 討論區，Last piece of cabinet would not fit, opening 3/8 inch too narrow</a> <span class="dom">houzz.com</span></li>
+        <li><a href="https://www.ikea.com/ca/en/customer-service/knowledge/articles/394666eb-54f0-43e1-94gf-1f7b9g94f823.html" rel="noopener">填縫板說明：IKEA 加拿大客服頁</a> <span class="dom">ikea.com</span></li>
+      </ul>
+    </section>
+
+    <div class="svc">
+      <p><b>需要機構設計、公差檢討或設計審查？</b><br>服務項目包含機構設計外包、3D 建模、FEA 結構分析、CFD 流場與熱分析，可單案委託或按時數支援。</p>
+      <a class="btn btn-ink" href="../services.html">看服務項目</a>
+    </div>
+  </article>
+
+  <section class="wrap faq">
+    <h2>常見問題</h2>
+    <div class="faq-grid">
+      <div>
+        <details><summary>為什麼同一批做的櫃子，不能用統計法省縫？</summary><p>同一台機器、同一次調機做出來的櫃子，誤差常常一起往同一邊偏。以置中常態、公差當三個標準差估算，假設三個櫃子完全同向、牆面開口誤差和櫃子無關，塞不進去的機率從約 42 萬分之一變成約 863 分之一，高了約 487 倍。</p></details>
+        <details><summary>算出 2.6 mm，縫就留 2.6 mm 可以嗎？</summary><p>不夠。2.6 mm 只是剛好擠得進去的零間隙邊界，不是該留的縫；安裝要的間隙要另外再加，多少看施工方式。</p></details>
+      </div>
+      <div>
+        <details><summary>牆面開口要怎麼量？</summary><p>上、中、下各量一次，取最窄的。</p></details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 相關技術筆記 -->
+  <section class="wrap rel-notes">
+    <h2>其他技術筆記</h2>
+    <ul>
+        <li><a href="../notes/12v-voltage-drop.html"><b><span class="kw">電線拉太長，<wbr>12V 的電<wbr>到設備<wbr>只剩 11.37V</span></b><span>單程 15 公尺要算來回 30 公尺。12 W 設備以 1 A 固定電流估算，AWG 18 線上掉 0.63 V，設備只拿到 11.37 V。</span></a></li>
+        <li><a href="../notes/draft-angle-pcb.html"><b><span class="kw">開口 80 mm <wbr>的塑膠盒，<wbr>75 mm 的電路板<wbr>卻放不到底</span></b><span>本例兩側各 5° 拔模，開口 80 mm、深 40 mm 的盒子底部只剩約 73.0 mm，75 mm 的板卡在半路。</span></a></li>
+        <li><a href="../notes/bolt-torque-preload.html"><b><span class="kw">直升機起飛 5 秒<wbr>就故障，<wbr>原因之一是<wbr>螺絲沾到油</span></b><span>M10 鎖 45 N·m 的算例：K 由 0.20 降到 0.12，夾緊力從 22.5 kN 變 37.5 kN，約 1.67 倍。</span></a></li>
+    </ul>
+    <p><a href="../notes/">看全部技術筆記</a></p>
+  </section>
+
+  <!-- 洽詢 -->
+  <section class="wrap apply" id="apply">
+    <div class="apply-card">
+      <div class="apply-head">
+        <h2>合作洽詢</h2>
+        <p>加入 LINE 官方帳號或來信 <a href="mailto:austin@speesso.com">austin@speesso.com</a>，附上圖面、模型或照片，說明想解決的問題。我們會在三個工作天內回覆。</p>
+      </div>
+      <div class="sv-acts" style="justify-content:flex-start;margin-top:0">
+        <a class="btn btn-ink" href="https://line.me/R/ti/p/@speesso">加 LINE @speesso</a>
+        <a class="btn btn-line" href="mailto:austin@speesso.com">來信洽詢</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<svg class="foot-wave" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+  <path class="w1" d="M0 40 C200 10 420 70 700 34 C980 0 1220 58 1440 22 V120 H0 Z"/>
+  <path class="edge" d="M-10 38 C200 8 420 72 700 36 C980 2 1220 60 1450 24"/>
+  <path class="w2" d="M0 66 C260 36 480 96 760 62 C1030 30 1240 86 1440 52 V120 H0 Z"/>
+  <path class="w3" d="M0 86 C230 64 500 112 800 84 C1060 60 1250 104 1440 78 V120 H0 Z"/>
+  <path class="front" d="M0 104 C280 86 520 122 820 102 C1080 86 1260 116 1440 98 V120 H0 Z"/>
+</svg>
+<footer class="footer">
+  <div class="wrap">
+    <a class="lockup" href="../" aria-label="SPEESSO 首頁">
+      <span class="s3" aria-hidden="true"><span class="s-part">S</span><span class="sup-3">3</span></span>
+      <span class="brand-text">SPEESSO</span>
+    </a>
+    <div class="info">
+      <span>速倍速科技有限公司 · 統一編號 62247268</span>
+      <a href="../services.html">機構設計與工程分析服務</a>
+      <a href="../notes/">技術筆記</a>
+      <a href="https://line.me/R/ti/p/@speesso">LINE @speesso</a>
+      <a href="mailto:austin@speesso.com">austin@speesso.com</a>
+      <a href="https://www.instagram.com/speessooo/">Instagram @speessooo</a>
+      <a href="https://www.facebook.com/profile.php?id=61586292744102">Facebook Speesso</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
